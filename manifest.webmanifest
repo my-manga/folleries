@@ -1,0 +1,19 @@
+{
+  "name": "Folleries",
+  "short_name": "Folleries",
+  "description": "Des jeux de party en québécois, à jouer sur vos cells.",
+  "lang": "fr-CA",
+  "id": "/folleries/",
+  "start_url": "/folleries/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffc21a",
+  "theme_color": "#ffc21a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

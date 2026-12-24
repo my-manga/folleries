@@ -17,6 +17,10 @@ L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` v
 - `langues/fr-CA.js` : tous les textes. Autre langue : copier, traduire, changer la clé, ajouter une ligne `<script>`. La langue du navigateur est choisie si elle existe.
 - `js/jeux.js` : les jeux. `js/dessins.js` : les dessins. `js/folleries.js` : affichage et tutoriel. `style.css` : l'allure, claire et sombre.
 
+## Application sur l'écran d'accueil
+
+`manifest.webmanifest` et `icones/` permettent d'installer Folleries comme une application (Chrome sur Android : menu ⋮, « Ajouter à l'écran d'accueil », puis « Installer »). La portée est `/`, donc les jeux s'ouvrent dans la même fenêtre, sans barre d'adresse. Aucun service worker : la page se charge toujours à jour.
+
 ## Liens utiles pour les jeux
 
 - `#tuto-menteries`, `#tuto-niaiseries` : ouvre directement le tutoriel d'un jeu.

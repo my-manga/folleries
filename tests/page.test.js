@@ -78,6 +78,19 @@ async function essayer() {
   // arrivée directe sur un tutoriel, adresse inconnue
   assert(page('#tuto-niaiseries').$('dialog').open);
   assert(!page('#tuto-autre').$('dialog').open);
+  // application installable : manifeste lié, icônes présentes et de la bonne taille
+  const lien = lire('index.html').match(/<link rel="manifest" href="([^"]+)">/);
+  assert(lien, 'lien vers le manifeste');
+  const M = JSON.parse(lire(lien[1]));
+  assert.equal(M.display, 'standalone');
+  assert(M.start_url.startsWith(M.scope) && M.name && M.short_name);
+  for (const t of ['192x192', '512x512']) assert(M.icons.some(i => i.sizes === t && i.purpose === 'any'), 'icône ' + t);
+  assert(M.icons.some(i => i.purpose === 'maskable'));
+  for (const i of M.icons) {
+    const b = fs.readFileSync(path.join(racine, i.src));
+    assert.equal(b.toString('latin1', 1, 4), 'PNG', i.src);
+    assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src);
+  }
   console.log('Tout passe.');
 }
 essayer().then(() => process.exit(0), e => { console.error(e); process.exit(1); });
