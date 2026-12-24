@@ -35,7 +35,7 @@ const affiche = (j, i) => { const x = T.jeux[j.id]; return `
 const modes = () => `<ul class="modes">${T.modes.map((m, i) => `<li>${Dessins.mode(i)}<div><h3>${esc(m.titre)}</h3><p>${esc(m.texte)}</p></div></li>`).join('')}</ul>`;
 
 app.innerHTML = `
-<header>${Dessins.guirlande()}<h1>${[...T.titre].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('')}</h1><p>${t('accroche')}</p></header>
+<header>${Dessins.guirlande()}<h1>${[...T.titre].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('')}</h1><p>${t('accroche')}</p><button class="btn petit installer" type="button" hidden>${t('installer')}</button></header>
 <main>
   <div class="affiches">${JEUX.map(affiche).join('')}</div>
   <section class="facons">
@@ -45,6 +45,19 @@ app.innerHTML = `
 </main>
 <dialog id="tuto" aria-labelledby="tuto-nom"></dialog>`;
 app.querySelector('h1').setAttribute('aria-label', T.titre);
+
+// ---------- installation ----------
+// Le bouton paraît seulement quand le navigateur offre l'installation, et disparaît une fois l'application installée.
+const installer = app.querySelector('.installer');
+let offre = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offre = e; installer.hidden = false; });
+addEventListener('appinstalled', () => { offre = null; installer.hidden = true; });
+installer.addEventListener('click', async () => {
+  if (!offre) return;
+  const o = offre; offre = null; installer.hidden = true;
+  o.prompt();
+  try { await o.userChoice; } catch {}
+});
 
 // ---------- tutoriel ----------
 const boite = document.getElementById('tuto');

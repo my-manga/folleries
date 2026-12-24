@@ -19,6 +19,8 @@ h1 span{display:inline-block;transform:rotate(-4deg)}
 h1 span:nth-child(even){transform:translateY(.05em) rotate(4deg)}
 header p,.accroche,.dit p,.dit h3,.verdict,.phrase{text-wrap:balance}
 header p{font-weight:700;font-size:18px;margin-top:8px}
+.btn.installer{margin:16px auto 0;background:var(--encre);color:var(--sol);box-shadow:0 4px 0 rgb(0 0 0/.28)}
+.btn.installer:active{box-shadow:0 1px 0 rgb(0 0 0/.28)}
 
 /* les affiches */
 .affiches{display:grid;grid-template-columns:minmax(0,1fr)}

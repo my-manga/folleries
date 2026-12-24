@@ -19,7 +19,7 @@ L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` v
 
 ## Application sur l'écran d'accueil
 
-`manifest.webmanifest` et `icones/` permettent d'installer Folleries comme une application (Chrome sur Android : menu ⋮, « Ajouter à l'écran d'accueil », puis « Installer »). La portée est `/`, donc les jeux s'ouvrent dans la même fenêtre, sans barre d'adresse. Aucun service worker : la page se charge toujours à jour.
+`manifest.webmanifest` et `icones/` permettent d'installer Folleries comme une application (bouton « Installer Folleries sur mon cell » en haut de la page quand le navigateur l'offre, ou dans Chrome sur Android : menu ⋮, « Ajouter à l'écran d'accueil », puis « Installer »). La portée est `/`, donc les jeux s'ouvrent dans la même fenêtre, sans barre d'adresse. Aucun service worker : la page se charge toujours à jour.
 
 ## Liens utiles pour les jeux
 

@@ -91,6 +91,21 @@ async function essayer() {
     assert.equal(b.toString('latin1', 1, 4), 'PNG', i.src);
     assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src);
   }
+  // bouton d'installation : caché tant que le navigateur n'offre rien, un toucher lance l'offre, caché ensuite
+  p = page();
+  const bouton = p.$('.installer');
+  assert(bouton.hidden && bouton.textContent.length > 5);
+  let lancee = 0;
+  const ev = new p.w.Event('beforeinstallprompt', { cancelable: true });
+  ev.prompt = () => { lancee++; }; ev.userChoice = Promise.resolve({ outcome: 'accepted' });
+  p.w.dispatchEvent(ev);
+  assert(ev.defaultPrevented && !bouton.hidden);
+  bouton.click(); await pause();
+  assert.equal(lancee, 1); assert(bouton.hidden);
+  bouton.click(); assert.equal(lancee, 1);
+  p.w.dispatchEvent(ev); assert(!bouton.hidden);
+  p.w.dispatchEvent(new p.w.Event('appinstalled')); assert(bouton.hidden);
+  assert.deepEqual(p.erreurs, []);
   console.log('Tout passe.');
 }
 essayer().then(() => process.exit(0), e => { console.error(e); process.exit(1); });
