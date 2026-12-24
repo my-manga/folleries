@@ -1,0 +1,28 @@
+/* Les jeux de Folleries, dans l'ordre de la page.
+   Pour ajouter un jeu : 1) une entrée ici, 2) ses textes sous la même clé dans langues/fr-CA.js.
+   - mascotte : nom d'un dessin de js/dessins.js.
+   - points : ce qu'on gagne quand les points sont ×1. Les libellés sont dans les textes (points).
+   - essai : l'exemple du tutoriel. Une bulle a un seul rôle : 'moi', 'vraie', 'maison', ou rien (écrite par un joueur).
+     Les textes des bulles sont dans le même ordre dans les textes (essai.choix). */
+self.FOLLERIES_JEUX = [
+  {
+    id: 'menteries',
+    url: 'https://my-manga.github.io/menteries/',
+    joueurs: [2, 8],
+    police: '"Bowlby One",Impact,sans-serif',
+    fond: '#d32d24', nuit: '#a3211b', ombre: '#8f1a14', accent: '#ffcf33', surAccent: '#2a1a00',
+    mascotte: 'orignal',
+    points: [1000, 500],
+    essai: ['maison', 'vraie', 'moi', '', 'maison']
+  },
+  {
+    id: 'niaiseries',
+    url: 'https://my-manga.github.io/niaiseries/',
+    joueurs: [2, 10],
+    police: '"Titan One",Rubik,sans-serif',
+    fond: '#00706b', nuit: '#005550', ombre: '#00433f', accent: '#ff8a33', surAccent: '#170d02',
+    mascotte: 'raton',
+    points: [500],
+    essai: ['', 'maison', 'moi', '']
+  }
+];
