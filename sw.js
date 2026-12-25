@@ -1,7 +1,7 @@
 /* Folleries : garde une copie de la page d'accueil pour l'ouvrir sans Internet.
    Réseau d'abord : en ligne, on prend toujours la dernière version publiée. Les jeux ne passent pas par ici. */
-const V = 'folleries-1';
-const BASE = ['./', 'style.css?v=4', 'langues/fr-CA.js', 'js/dessins.js', 'js/jeux.js', 'js/folleries.js', 'js/installation.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
+const V = 'folleries-2';
+const BASE = ['./', 'style.css?v=5', 'langues/fr-CA.js', 'js/dessins.js', 'js/jeux.js', 'js/folleries.js', 'js/installation.js', 'langues/groupe.fr-CA.js', 'js/groupe.js', 'js/gang.js', 'groupe.json', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}));

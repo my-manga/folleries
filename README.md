@@ -35,3 +35,9 @@ L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` v
 `NODE_PATH=<dossier avec jsdom>/node_modules node tests/page.test.js`
 
 Les règles du tutoriel ont été relevées dans le code des jeux le 24 décembre 2026. Si un jeu change ses règles, ses points ou ses modes, mettre à jour `js/jeux.js` et `langues/fr-CA.js`.
+
+## La gang qui change de jeu
+
+- `groupe.json` : les jeux où une gang peut passer sans refaire les invitations (`id` du dossier, `nom`, `min` et `max` de joueurs). Chaque jeu lit cette liste. Un jeu y entre seulement quand il est en ligne et qu'il connaît le protocole de `js/groupe.js`.
+- `js/groupe.js` et `langues/groupe.fr-CA.js` : copies communes à tous les jeux, à garder identiques.
+- `js/gang.js` : quand l'hôte passe par ici entre deux jeux, la page montre sa gang et « Jouer à… » continue avec elle.

@@ -27,7 +27,7 @@ inst_etapes: {
 f_joueurs: 'Joueurs', joueurs: '{min} à {max}',
 f_enfants: 'Avec des enfants', f_gagner: 'Pour gagner',
 facons: 'Trois façons de jouer',
-facons_texte: 'C’est pareil pour tous les jeux, et personne a de compte à créer.',
+facons_texte: 'C’est pareil pour tous les jeux, et personne a de compte à créer. Une fois la gang réunie, l’hôte peut toucher « Changer de jeu » : les cells suivent tout seuls, sans refaire les invitations.',
 modes: [
   { titre: 'Tout le monde sur son cell', texte: 'Un joueur crée la partie. Les autres scannent son code QR, ou touchent « Rejoindre avec un code ».' },
   { titre: 'Avec un écran télé', texte: 'La partie s’affiche en grand sur la télé ou l’ordi, avec le code QR. Chacun répond sur son cell.' },
