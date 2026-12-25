@@ -27,7 +27,7 @@ L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` v
 
 ## Liens utiles pour les jeux
 
-- `#tuto-menteries`, `#tuto-niaiseries`, `#tuto-supercheries` : ouvre directement le tutoriel d'un jeu.
+- `#tuto-menteries`, `#tuto-niaiseries`, `#tuto-supercheries`, `#tuto-vacheries` : ouvre directement le tutoriel d'un jeu.
 - Le bouton Retour du cell ferme le tutoriel.
 
 ## Tests

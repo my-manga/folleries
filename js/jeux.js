@@ -34,5 +34,15 @@ self.FOLLERIES_JEUX = [
     mascotte: 'loup',
     points: [1000, 500],
     essai: ['', 'moi', 'vraie', '']
+  },
+  {
+    id: 'vacheries',
+    url: 'https://my-manga.github.io/vacheries/',
+    joueurs: [3, 10],
+    police: '"Bagel Fat One",Rubik,sans-serif',
+    fond: '#d1286f', nuit: '#8f1a4e', ombre: '#8a1246', accent: '#ffd400', surAccent: '#20121c',
+    mascotte: 'vache',
+    points: [500, 250],
+    essai: ['', 'moi', '', 'maison']
   }
 ];

@@ -94,6 +94,24 @@ supercheries: {
     noms: ['Ginette', '', '', 'Réjean'],
     vraie: 'Démasqué! L’imposteur pensait au tennis. {pts} points pour toi.', autre: '{nom} connaissait le mot. {pts} points pour l’imposteur.'
   }
+},
+vacheries: {
+  nom: 'Vacheries',
+  accroche: 'Ta réponse est ben normale. La question que les autres vont y coller, pas mal moins.',
+  mascotte: 'Une vache baveuse avec une casquette croche et une dent en or',
+  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Invente la pire question',
+  etapes: [
+    { titre: 'Tords une réponse', texte: 'Chacun répond pour vrai à une question ordinaire. Toi, tu reçois juste la réponse d’un autre, pis tu inventes la question qui la rend folle.' },
+    { titre: 'Vote pour la pire', texte: 'Les questions s’affichent sans dire qui les a inventées. Pas le droit de voter pour la tienne. Essaie, laquelle te fait rire?' },
+    { titre: 'Ramasse tes points', texte: 'La deuxième moitié de la partie vaut double, pis la grande entrevue de la fin vaut triple. Même la victime ramasse des points.' }
+  ],
+  points: ['par vote pour ta question', 'par vote, si c’est ta réponse'],
+  essai: {
+    phrase: 'Ginette a répondu « Avec du beurre ». La question : ____',
+    choix: ['Comment t’as endormi le gardien?', 'Comment tu sors d’un jean trop serré?', 'Comment tu laves ton char?', 'Comment tu salues tes voisins?'],
+    noms: ['Réjean', '', 'Manon', ''],
+    autre: 'C’était {nom}! {pts} points pour Ginette, pis le double pour {nom}.', maison: 'C’était la vache! Elle invente à la place de ceux qui gèlent, mais elle gagne aucun point.'
+  }
 }
 }
 };
