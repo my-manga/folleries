@@ -1,7 +1,6 @@
-/* Folleries : mettre la page sur l'écran d'accueil comme une application.
-   Le bouton est toujours là, sauf dans l'application elle-même. Si le navigateur offre l'installation, un toucher la lance;
-   sinon, il ouvre la marche à suivre (#installer), parce que Chrome attend un toucher et une trentaine de secondes avant d'offrir,
-   et qu'un lien ouvert à partir d'une autre application n'est pas dans le vrai Chrome. */
+/* Folleries : avoir les jeux sur son cell.
+   Android : le bouton télécharge l'application (Folleries.apk) et montre comment l'installer. On ne passe pas par Chrome.
+   iPhone : la marche à suivre de Safari. Ordi : quoi ouvrir sur son cell. Rien de tout ça dans l'application elle-même. */
 (() => {
 const LANGUES = self.FOLLERIES_TEXTES, T = LANGUES[document.documentElement.lang] || Object.values(LANGUES)[0];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,9 +16,9 @@ if (dansApplication) return;
 bouton.hidden = false;
 
 const appareil = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : 'ordi';
-const ici = location.origin + location.pathname;
-// Ouvre la même page dans le vrai Chrome, même à partir de l'onglet d'une autre application.
-const versChrome = `intent://${ici.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(ici)};end`;
+const APK = 'Folleries.apk', android = appareil === 'android';
+bouton.textContent = T.installer[appareil];
+if (android) { bouton.href = APK; bouton.download = APK; }
 
 const boite = document.createElement('dialog');
 boite.className = 'aide-install';
@@ -27,8 +26,10 @@ boite.setAttribute('aria-labelledby', 'aide-titre');
 boite.innerHTML = `
 <div class="barre"><h2 id="aide-titre">${esc(T.inst_titre)}</h2><button type="button" class="btn vide petit" data-i="fermer">${esc(T.fermer)}</button></div>
 <div class="aide">
-  <button type="button" class="btn" data-i="maintenant" hidden>${esc(T.inst_maintenant)}</button>
-  <ol>${T.inst_etapes[appareil].map((e, i) => `<li>${esc(e)}${appareil === 'android' && !i ? `<a class="btn" href="${esc(versChrome)}">${esc(T.inst_chrome)}</a>` : ''}</li>`).join('')}</ol>
+  <p>${esc(T.inst_intro[appareil])}</p>
+  <ol>${T.inst_etapes[appareil].map(e => `<li>${esc(e)}</li>`).join('')}</ol>
+  ${T.inst_note[appareil] ? `<p>${esc(T.inst_note[appareil])}</p>` : ''}
+  ${android ? `<a class="btn" href="${APK}" download="${APK}">${esc(T.inst_encore)}</a>` : `<button type="button" class="btn" data-i="maintenant" hidden>${esc(T.inst_maintenant)}</button>`}
 </div>`;
 document.getElementById('app').append(boite);
 const maintenant = boite.querySelector('[data-i=maintenant]');
@@ -39,9 +40,11 @@ async function lancer() {
   o.prompt();
   try { await o.userChoice; } catch {}
 }
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); offre = e; maintenant.hidden = false; });
+// Sur Android, on retient l'offre du navigateur sans la montrer : deux façons d'installer mêleraient tout le monde.
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (maintenant) { offre = e; maintenant.hidden = false; } });
 addEventListener('appinstalled', () => { offre = null; bouton.hidden = true; dit.hidden = false; fermer(); });
-bouton.addEventListener('click', () => { if (offre) lancer(); else location.hash = 'installer'; });
+// Le lien télécharge de lui-même; la marche à suivre s'ouvre par-dessus.
+if (android) bouton.addEventListener('click', () => setTimeout(() => { location.hash = 'installer'; }, 400));
 boite.addEventListener('click', e => {
   const a = e.target.closest('[data-i]')?.dataset.i;
   if (a === 'fermer') fermer();

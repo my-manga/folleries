@@ -35,7 +35,7 @@ const affiche = (j, i) => { const x = T.jeux[j.id]; return `
 const modes = () => `<ul class="modes">${T.modes.map((m, i) => `<li>${Dessins.mode(i)}<div><h3>${esc(m.titre)}</h3><p>${esc(m.texte)}</p></div></li>`).join('')}</ul>`;
 
 app.innerHTML = `
-<header>${Dessins.guirlande()}<h1>${[...T.titre].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('')}</h1><p>${t('accroche')}</p><button class="btn petit installer" type="button" hidden>${t('installer')}</button><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
+<header>${Dessins.guirlande()}<h1>${[...T.titre].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('')}</h1><p>${t('accroche')}</p><a class="btn petit installer" href="#installer" hidden></a><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
 <main>
   <div class="affiches">${JEUX.map(affiche).join('')}</div>
   <section class="facons">

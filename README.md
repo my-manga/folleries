@@ -21,7 +21,9 @@ L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` v
 
 `manifest.webmanifest` et `icones/` permettent d'installer Folleries comme une application. La portée est `/`, donc les jeux s'ouvrent dans la même fenêtre, sans barre d'adresse, y compris ceux qu'on ajoutera.
 
-`js/installation.js` gère le bouton « Installer Folleries sur mon cell » : il lance l'installation si le navigateur l'offre, sinon il montre la marche à suivre (`#installer`). Il disparaît dans l'application installée et dans l'application Android, reconnue par `FolleriesApp/` dans le nom du navigateur.
+`js/installation.js` gère le bouton du haut : sur Android, il télécharge `Folleries.apk` et montre comment l'installer (`#installer`); sur iPhone, la marche à suivre de Safari; sur ordi, quoi ouvrir sur son cell. Il disparaît dans l'application, reconnue par `FolleriesApp/` dans le nom du navigateur.
+
+`Folleries.apk` est l'application Android signée. Sa source, son script et sa clé ne sont pas dans ce dépôt; ne jamais y mettre la clé.
 
 `sw.js` garde une copie de la page d'accueil pour l'ouvrir sans Internet. En ligne, c'est toujours la dernière version qui s'affiche. Si un fichier de base s'ajoute ou change de nom, mettre la liste `BASE` à jour.
 

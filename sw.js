@@ -1,7 +1,7 @@
 /* Folleries : garde une copie de la page d'accueil pour l'ouvrir sans Internet.
    Réseau d'abord : en ligne, on prend toujours la dernière version publiée. Les jeux ne passent pas par ici. */
-const V = 'folleries-2';
-const BASE = ['./', 'style.css?v=5', 'langues/fr-CA.js', 'js/dessins.js', 'js/jeux.js', 'js/folleries.js', 'js/installation.js', 'langues/groupe.fr-CA.js', 'js/groupe.js', 'js/gang.js', 'groupe.json', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
+const V = 'folleries-3';
+const BASE = ['./', 'style.css?v=6', 'langues/fr-CA.js', 'js/dessins.js', 'js/jeux.js', 'js/folleries.js', 'js/installation.js', 'langues/groupe.fr-CA.js', 'js/groupe.js', 'js/gang.js', 'groupe.json', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}));
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => e.waitUntil(
 const delai = (p, ms) => new Promise((oui, non) => { const t = setTimeout(() => non(new Error('lent')), ms); p.then(r => { clearTimeout(t); oui(r); }, e => { clearTimeout(t); non(e); }); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url), page = r.mode === 'navigate';
-  if (r.method !== 'GET') return;
+  if (r.method !== 'GET' || u.pathname.endsWith('.apk')) return;   // l'application Android : jamais en copie, jamais prise pour la page
   const nous = u.href.startsWith(self.registration.scope), polices = /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (!nous && !polices) return;
   e.respondWith((async () => {

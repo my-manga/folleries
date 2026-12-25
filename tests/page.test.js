@@ -92,43 +92,43 @@ async function essayer() {
     assert.equal(b.toString('latin1', 1, 4), 'PNG', i.src);
     assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src);
   }
-  // bouton d'installation : toujours là; lance l'offre du navigateur s'il y en a une, sinon montre la marche à suivre
+  // Android : le bouton télécharge l'application et ouvre la marche à suivre; rien ne passe par Chrome
   const ANDROID = 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36';
   p = page('', ANDROID);
   const bouton = p.$('.installer'), aide = p.$('.aide-install');
   assert(!bouton.hidden && !aide.open && p.$('.installe').hidden);
-  bouton.click(); await pause();
+  assert.equal(bouton.getAttribute('href'), 'Folleries.apk'); assert.equal(bouton.download, 'Folleries.apk');
+  const apk = fs.readFileSync(path.join(racine, 'Folleries.apk'));
+  assert.equal(apk.toString('latin1', 0, 2), 'PK'); assert(apk.includes('APK Sig Block 42'), 'application signée');
+  bouton.addEventListener('click', e => e.preventDefault());   // jsdom ne télécharge pas
+  bouton.click(); await new Promise(r => setTimeout(r, 500));
   assert(aide.open && p.w.location.hash === '#installer');
-  assert(!TROU.test(aide.innerHTML));
-  assert.equal(p.$$('.aide li').length, 3);
-  assert.match(p.$('.aide li a').getAttribute('href'), /^intent:\/\/exemple\.test\/folleries\/#Intent;scheme=https;package=com\.android\.chrome;.*;end$/);
-  assert(p.$('[data-i=maintenant]').hidden);
-  let lancee = 0;
-  const ev = new p.w.Event('beforeinstallprompt', { cancelable: true });
-  ev.prompt = () => { lancee++; }; ev.userChoice = Promise.resolve({ outcome: 'dismissed' });
-  p.w.dispatchEvent(ev);
-  assert(ev.defaultPrevented && !p.$('[data-i=maintenant]').hidden);
-  p.$('[data-i=maintenant]').click(); await pause();
-  assert.equal(lancee, 1); assert(p.$('[data-i=maintenant]').hidden);
+  assert(!TROU.test(aide.innerHTML) && !/chrome/i.test(aide.innerHTML));
+  assert.equal(p.$$('.aide li').length, 3); assert.equal(p.$('.aide a.btn').getAttribute('href'), 'Folleries.apk');
+  const offrir = q => { const ev = new q.w.Event('beforeinstallprompt', { cancelable: true }); ev.fois = 0; ev.prompt = () => { ev.fois++; }; ev.userChoice = Promise.resolve({ outcome: 'dismissed' }); q.w.dispatchEvent(ev); return ev; };
+  assert(offrir(p).defaultPrevented && !p.$('[data-i=maintenant]'));
   p.$('[data-i=fermer]').click(); await pause();
   assert(!aide.open && !bouton.hidden);
-  p.w.dispatchEvent(ev); bouton.click(); await pause();
-  assert.equal(lancee, 2); assert(!aide.open);
-  bouton.click(); await pause(); assert(aide.open);   // offre refusée : la marche à suivre
-  p.w.dispatchEvent(new p.w.Event('appinstalled')); await pause();
-  assert(bouton.hidden && !aide.open && !p.$('.installe').hidden);
   assert.deepEqual(p.erreurs, []);
-  for (const [ua, n] of [['Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)', 3], ['Mozilla/5.0 (Windows NT 10.0)', 2]]) {
-    p = page('#installer', ua); await pause();
-    assert(p.$('.aide-install').open); assert.equal(p.$$('.aide li').length, n); assert(!p.$('.aide li a'));
+  // iPhone et ordi : pas de fichier Android, leur propre marche à suivre
+  for (const ua of ['Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)', 'Mozilla/5.0 (Windows NT 10.0)']) {
+    p = page('', ua); const b = p.$('.installer');
+    assert(!b.hidden && b.textContent.length > 5 && !p.$('[href$=".apk"]'));
+    b.click(); await pause();
+    assert(p.$('.aide-install').open && !TROU.test(p.$('.aide-install').innerHTML)); assert.equal(p.$$('.aide li').length, 3);
   }
-  // dans l'application Android : rien à installer, tout le reste marche
+  const ev = offrir(p), m = p.$('[data-i=maintenant]');
+  assert(!m.hidden); m.click(); await pause(); assert(ev.fois === 1 && m.hidden);
+  p.w.dispatchEvent(new p.w.Event('appinstalled')); await pause();
+  assert(p.$('.installer').hidden && !p.$('.aide-install').open && !p.$('.installe').hidden);
+  // dans l'application Android : rien à télécharger, tout le reste marche
   p = page('', ANDROID + ' FolleriesApp/1');
-  assert(p.$('.installer').hidden && !p.$('.aide-install') && p.$$('.affiche').length === jeux.length);
+  assert(p.$('.installer').hidden && !p.$('.aide-install') && !p.$('[href$=".apk"]') && p.$$('.affiche').length === jeux.length);
   // copie hors ligne : chaque fichier de la liste existe, et chaque script de la page y est
   const base = eval(lire('sw.js').match(/const BASE = (\[.*\]);/)[1]);
   for (const f of base) assert(f === './' || fs.existsSync(path.join(racine, f.split('?')[0])), 'sw.js : ' + f);
   for (const s of scripts) assert(base.includes(s), 'sw.js : ' + s);
+  assert(!base.some(f => f.endsWith('.apk')) && lire('sw.js').includes("endsWith('.apk')"));
   assert(base.includes(lire('index.html').match(/href="(style\.css[^"]*)"/)[1]));
   assert.deepEqual(p.erreurs, []);
   console.log('Tout passe.');
