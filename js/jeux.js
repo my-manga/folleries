@@ -24,5 +24,15 @@ self.FOLLERIES_JEUX = [
     mascotte: 'raton',
     points: [500],
     essai: ['', 'maison', 'moi', '']
+  },
+  {
+    id: 'supercheries',
+    url: 'https://my-manga.github.io/supercheries/',
+    joueurs: [4, 10],
+    police: 'Caprasimo,Georgia,serif',
+    fond: '#4a6512', nuit: '#33480b', ombre: '#2a3b09', accent: '#c3e03a', surAccent: '#1b1220',
+    mascotte: 'loup',
+    points: [1000, 500],
+    essai: ['', 'moi', 'vraie', '']
   }
 ];

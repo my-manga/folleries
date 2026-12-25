@@ -58,6 +58,23 @@ niaiseries: {
     choix: ['prendre sa retraite à Cuba', 'devenir un vrai sapin', 'lâcher la construction', 'se marier avec un nid-de-poule'],
     noms: ['Ginette', '', '', 'Réjean'],
     autre: 'C’était {nom}! {pts} points pour {nom}.', maison: 'C’était le raton! Il ajoute des réponses quand il en manque, mais il gagne aucun point.'
+  }},
+supercheries: {
+  nom: 'Supercheries',
+  accroche: 'Tout le monde connaît le mot secret, sauf un. Démasquez l’imposteur.',
+  mascotte: 'Un loup au sourire croche, déguisé en mouton',
+  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Démasque l’imposteur',
+  etapes: [
+    { titre: 'Donne ton indice', texte: 'Tout le monde reçoit le même mot secret, sauf l’imposteur. Chacun son tour, on écrit un indice, assez flou pour pas lui donner le mot.' },
+    { titre: 'Trouve l’imposteur', texte: 'Un des indices sonne faux. On jase, on s’accuse, pis on vote. Essaie : lequel est louche?' },
+    { titre: 'Ramasse tes points', texte: 'Démasqué, l’imposteur a une dernière chance de deviner le mot. La 2e moitié vaut double, pis la finale vaut triple.' }
+  ],
+  points: ['si tu trouves l’imposteur', 'à l’imposteur, par joueur trompé'],
+  essai: {
+    phrase: 'Le mot secret est « piscine ». Ton indice : ____',
+    choix: ['chlore', 'canicule', 'raquette', 'échelle'],
+    noms: ['Ginette', '', '', 'Réjean'],
+    vraie: 'Démasqué! L’imposteur pensait au tennis. {pts} points pour toi.', autre: '{nom} connaissait le mot. {pts} points pour l’imposteur.'
   }
 }
 }
