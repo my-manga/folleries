@@ -71,7 +71,7 @@ supercheries: {
   ],
   points: ['si tu trouves l’imposteur', 'à l’imposteur, par joueur trompé'],
   essai: {
-    phrase: 'Le mot secret est « piscine ». Ton indice : ____',
+    phrase: 'Le mot secret est « piscine ». Ton indice : ____',
     choix: ['chlore', 'canicule', 'raquette', 'échelle'],
     noms: ['Ginette', '', '', 'Réjean'],
     vraie: 'Démasqué! L’imposteur pensait au tennis. {pts} points pour toi.', autre: '{nom} connaissait le mot. {pts} points pour l’imposteur.'
