@@ -9,28 +9,28 @@ installer: { android: 'Télécharger l’application Android', iphone: 'Mettre F
 inst_titre: 'Folleries sur ton cell', inst_maintenant: 'Installer sur cet ordi', inst_encore: 'Télécharger encore',
 inst_fait: 'C’est installé! Cherche l’orignal avec tes applications.',
 inst_intro: {
-  android: 'Le téléchargement de Folleries.apk est lancé. Il reste trois étapes :',
-  iphone: 'L’application à télécharger est juste pour Android. Sur un iPhone, mets la page sur ton écran d’accueil, les jeux sont les mêmes :',
-  ordi: 'L’application s’installe sur un cell, pas sur un ordi :'
+  android: 'Le téléchargement de Folleries.apk est lancé. Il reste trois étapes :',
+  iphone: 'L’application à télécharger est juste pour Android. Sur un iPhone, mets la page sur ton écran d’accueil, les jeux sont les mêmes :',
+  ordi: 'L’application s’installe sur un cell, pas sur un ordi :'
 },
 inst_etapes: {
   android: [
     'Ouvre Folleries.apk dans tes téléchargements. Si ton navigateur demande si tu veux le garder, accepte.',
     'Si Android bloque, permets d’installer des applications à partir de cette source, pis reviens en arrière.',
-    'Touche « Installer ». Android peut t’avertir, parce que l’application vient pas du Play Store.'
+    'Touche « Installer ». Android peut t’avertir, parce que l’application vient pas du Play Store.'
   ],
   iphone: [
     'Ouvre cette page dans Safari.',
     'Touche le bouton Partager, le carré avec une flèche.',
-    'Choisis « Sur l’écran d’accueil », pis « Ajouter ».'
+    'Choisis « Sur l’écran d’accueil », pis « Ajouter ».'
   ],
   ordi: [
-    'Android : ouvre my-manga.github.io/folleries sur ton cell, pis touche « Télécharger l’application Android ».',
-    'iPhone : ouvre la même adresse dans Safari, pis touche « Mettre Folleries sur mon iPhone ».',
-    'Sur ton ordi, t’as rien à installer : choisis un jeu sur la page.'
+    'Android : ouvre my-manga.github.io/folleries sur ton cell, pis touche « Télécharger l’application Android ».',
+    'iPhone : ouvre la même adresse dans Safari, pis touche « Mettre Folleries sur mon iPhone ».',
+    'Sur ton ordi, t’as rien à installer : choisis un jeu sur la page.'
   ]
 },
-inst_note: { android: 'Ça prend Android 8 ou plus récent. T’es pas obligé de l’installer pour jouer : tous les jeux s’ouvrent aussi à partir de cette page.', iphone: '', ordi: '' },
+inst_note: { android: 'Ça prend Android 8 ou plus récent. T’es pas obligé de l’installer pour jouer : tous les jeux s’ouvrent aussi à partir de cette page.', iphone: '', ordi: '' },
 f_joueurs: 'Joueurs', joueurs: '{min} à {max}',
 f_enfants: 'Avec des enfants', f_gagner: 'Pour gagner',
 facons: 'Trois façons de jouer',
