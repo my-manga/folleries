@@ -6,6 +6,24 @@ accroche: 'Des jeux de party en québécois, à jouer sur vos cells.',
 jouer: 'Jouer à {jeu}',
 tuto: 'Voir le tutoriel',
 installer: 'Installer Folleries sur mon cell',
+inst_titre: 'Mets Folleries sur ton cell', inst_maintenant: 'Installer maintenant', inst_chrome: 'Ouvrir dans Chrome',
+inst_fait: 'C’est installé! Cherche l’orignal sur ton écran d’accueil.',
+inst_etapes: {
+  android: [
+    'Si t’as ouvert ce lien à partir d’une autre application, t’es pas dans le vrai Chrome. Touche ici d’abord.',
+    'Dans Chrome, touche les trois points ⋮ en haut à droite.',
+    'Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil », pis confirme avec « Installer ».'
+  ],
+  iphone: [
+    'Ouvre cette page dans Safari.',
+    'Touche le bouton Partager, le carré avec une flèche.',
+    'Choisis « Sur l’écran d’accueil », pis « Ajouter ».'
+  ],
+  ordi: [
+    'Ouvre my-manga.github.io/folleries sur ton cell, pis touche le même bouton.',
+    'Sur un ordi, Chrome et Edge peuvent aussi l’installer : cherche l’icône d’installation à droite de l’adresse.'
+  ]
+},
 f_joueurs: 'Joueurs', joueurs: '{min} à {max}',
 f_enfants: 'Avec des enfants', f_gagner: 'Pour gagner',
 facons: 'Trois façons de jouer',
