@@ -106,10 +106,10 @@ vacheries: {
   nom: 'Vacheries',
   accroche: 'Ta réponse est ben normale. La question que les autres vont y coller, pas mal moins.',
   mascotte: 'Une vache baveuse avec une casquette croche et une dent en or',
-  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Invente la pire question',
+  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Invente la question la plus drôle',
   etapes: [
     { titre: 'Tords une réponse', texte: 'Chacun répond pour vrai à une question ordinaire. Toi, tu reçois juste la réponse d’un autre, pis tu inventes la question qui la rend folle.' },
-    { titre: 'Vote pour la pire', texte: 'Les questions s’affichent sans dire qui les a inventées. Pas le droit de voter pour la tienne. Essaie, laquelle te fait rire?' },
+    { titre: 'Vote pour la plus drôle', texte: 'Les questions s’affichent sans dire qui les a inventées. Pas le droit de voter pour la tienne. Essaie, laquelle te fait rire?' },
     { titre: 'Ramasse tes points', texte: 'La deuxième moitié de la partie vaut double, pis la grande entrevue de la fin vaut triple. Même la victime ramasse des points.' }
   ],
   points: ['par vote pour ta question', 'par vote, si c’est ta réponse'],

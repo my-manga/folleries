@@ -127,11 +127,15 @@ function suivreAdresse() {
   const j = JEUX.find(j => location.hash === '#tuto-' + j.id);
   if (j) { if (jeu !== j) ouvrir(j); return; }
   if (!jeu) return;
-  const ancien = jeu; jeu = null;
+  const ancien = jeu; jeu = null; ouvertIci = false;
   if (boite.open) boite.close ? boite.close() : boite.removeAttribute('open');
   document.querySelector(`[href="#tuto-${ancien.id}"]`)?.focus({ preventScroll: true });
 }
+// Ouvert d'ici, le tutoriel a ajouté une page à l'historique : on la retire, sinon le bouton Retour semble mort après.
+let ouvertIci = false;
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#tuto-"]')) ouvertIci = true; });
 function fermer() {
+  if (ouvertIci) { ouvertIci = false; history.back(); return; }
   try { history.replaceState(null, '', '#jeux'); } catch { location.hash = 'jeux'; }
   suivreAdresse();
 }
