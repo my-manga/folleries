@@ -79,6 +79,7 @@ async function essayer() {
   // arrivée directe sur un tutoriel, adresse inconnue
   assert(page('#tuto-niaiseries').$('dialog').open);
   assert(!page('#tuto-autre').$('dialog').open);
+  assert.equal(page('#tuto-vacheries').$('#tuto-nom').textContent, 'Moqueries');   // l'ancien nom mène au bon tutoriel
   // application installable : manifeste lié, icônes présentes et de la bonne taille
   const lien = lire('index.html').match(/<link rel="manifest" href="([^"]+)">/);
   assert(lien, 'lien vers le manifeste');

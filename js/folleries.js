@@ -134,7 +134,7 @@ function choisir(b) {
 
 // L'adresse décide de ce qui est ouvert : le bouton Retour du cell ferme donc le tutoriel.
 function suivreAdresse() {
-  const j = JEUX.find(j => location.hash === '#tuto-' + j.id);
+  const j = JEUX.find(j => location.hash === '#tuto-' + j.id || j.ancien && location.hash === '#tuto-' + j.ancien);
   if (j) { if (jeu !== j) ouvrir(j); return; }
   if (!jeu) return;
   const ancien = jeu; jeu = null; ouvertIci = false;

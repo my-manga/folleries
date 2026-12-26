@@ -1,6 +1,6 @@
 # Folleries
 
-Page d'accueil des jeux de party Folleries : une affiche par jeu, un bouton qui ouvre le vrai jeu, et un tutoriel illustré de quatre écrans par jeu.
+Page d'accueil des jeux de party Folleries : un gros bouton par jeu qui ouvre le vrai jeu (les quatre tiennent dans un écran de cell), et un tutoriel illustré de quatre écrans par jeu.
 
 Aucune donnée, aucune connexion : la page mène vers les sites des jeux, qui restent dans leurs propres dépôts.
 
@@ -10,12 +10,13 @@ Aucune donnée, aucune connexion : la page mène vers les sites des jeux, qui re
 2. Ses textes sous la même clé dans `langues/fr-CA.js`.
 3. Une mascotte dans `js/dessins.js` si elle n'existe pas encore, et sa police dans la ligne Google Fonts de `index.html`.
 
-L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` vérifie que rien ne manque.
+Le bouton et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` vérifie que rien ne manque.
 
 ## Fichiers
 
 - `langues/fr-CA.js` : tous les textes. Autre langue : copier, traduire, changer la clé, ajouter une ligne `<script>`. La langue du navigateur est choisie si elle existe.
-- `js/jeux.js` : les jeux. `js/dessins.js` : les dessins. `js/folleries.js` : affichage et tutoriel. `style.css` : l'allure, claire et sombre.
+- `js/jeux.js` : les jeux. `js/dessins.js` : les dessins. `js/folleries.js` : affichage et tutoriel. `style.css` : l'allure et les couleurs de la page, claire et sombre. `finition.css`, `js/finition.js` et `langues/finition.fr-CA.js` : copies exactes de la finition commune aux jeux.
+- `?v=` dans `index.html` et `sw.js` : à augmenter partout ensemble quand un fichier change.
 
 ## Application sur l'écran d'accueil
 
@@ -29,7 +30,7 @@ L'affiche et les quatre écrans se bâtissent tout seuls. `tests/page.test.js` v
 
 ## Liens utiles pour les jeux
 
-- `#tuto-menteries`, `#tuto-niaiseries`, `#tuto-supercheries`, `#tuto-vacheries` : ouvre directement le tutoriel d'un jeu.
+- `#tuto-menteries`, `#tuto-niaiseries`, `#tuto-supercheries`, `#tuto-moqueries` : ouvre directement le tutoriel d'un jeu.
 - Le bouton Retour du cell ferme le tutoriel.
 
 ## Tests

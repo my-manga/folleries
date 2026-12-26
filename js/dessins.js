@@ -1,4 +1,4 @@
-/* Dessins de Folleries. Les mascottes viennent des jeux eux-mêmes (Menteries, Niaiseries, Supercheries et Vacheries). */
+/* Dessins de Folleries. Les mascottes viennent des jeux eux-mêmes (Menteries, Niaiseries, Supercheries et Moqueries). */
 (() => {
 const MASCOTTES = {
 orignal: { boite: '14 18 292 226', dessin: `<g fill="#7a4a2b"><path d="M60 40c-30 4-48 30-40 52 8 20 34 22 52 14 10 18 28 26 46 24l4-22c-16-2-26-12-30-26 14-8 18-26 8-34-6 10-14 14-22 12 2-10-4-20-18-20z"/><path d="M260 40c30 4 48 30 40 52-8 20-34 22-52 14-10 18-28 26-46 24l-4-22c16-2 26-12 30-26-14-8-18-26-8-34 6 10 14 14 22 12-2-10 4-20 18-20z"/></g>
@@ -36,63 +36,37 @@ loup: { boite: '4 0 292 246', dessin: `
 <path d="M90 112l42 12M210 104c-12-6-26-4-34 6" fill="none" stroke="#1b1220" stroke-width="9" stroke-linecap="round"/>
 <path d="M130 164c0-12 40-12 40 0 0 11-12 18-20 18s-20-7-20-18z" fill="#1b1220"/>
 <path d="M108 192c24 12 58 12 86-10-2 30-18 44-42 44-22 0-38-12-44-34z" fill="#1b1220" stroke="#1b1220" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 197l9 13 9-10 9 12 9-12 9 11 8-14 9 7 6-12c-22 13-46 14-68 5z" fill="#fff"/>` },
-vache: { boite: '2 -10 296 288', dessin: `
-<g stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="52" cy="130" rx="38" ry="20" transform="rotate(-18 52 130)" fill="#d8702f"/>
-<ellipse cx="248" cy="130" rx="38" ry="20" transform="rotate(18 248 130)" fill="#d8702f"/>
-</g>
-<ellipse cx="50" cy="131" rx="20" ry="9" transform="rotate(-18 50 131)" fill="#ffb7cf"/>
-<ellipse cx="250" cy="131" rx="20" ry="9" transform="rotate(18 250 131)" fill="#ffb7cf"/>
-<path d="M150 68c52 0 80 30 80 74 0 44-14 106-80 106S70 186 70 142c0-44 28-74 80-74z" fill="#d8702f" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M150 74c14 30 12 70 40 120h-80c28-50 26-90 40-120z" fill="#fff1d6"/>
-<circle cx="112" cy="152" r="24" fill="#fff"/>
-<circle cx="190" cy="152" r="20" fill="#fff"/>
-<circle cx="118" cy="158" r="9" fill="#1a1016"/>
-<circle cx="186" cy="157" r="8" fill="#1a1016"/>
-<g transform="rotate(10 112 152)">
-<path d="M84 152a28 28 0 0 1 56 0z" fill="#a84e1b"/>
-<path d="M84 152h56" stroke="#1a1016" stroke-width="8" stroke-linecap="round"/>
-</g>
-<g transform="rotate(-10 190 152)">
-<path d="M166 152a24 24 0 0 1 48 0z" fill="#a84e1b"/>
-<path d="M166 152h48" stroke="#1a1016" stroke-width="8" stroke-linecap="round"/>
-</g>
-<ellipse cx="150" cy="226" rx="72" ry="44" fill="#ffb7cf" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="122" cy="212" rx="8" ry="10" fill="#1a1016"/>
-<ellipse cx="178" cy="212" rx="8" ry="10" fill="#1a1016"/>
-<path d="M104 236c26 14 64 14 90-8" fill="none" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M156 244l16-4 2 14c-4 5-14 5-17 1z" fill="#ffd400" stroke="#1a1016" stroke-width="5" stroke-linejoin="round"/>
-<g transform="translate(0 -11) rotate(-8 150 198)">
-<rect x="126" y="188" width="48" height="19" rx="9.5" fill="#ffe2ad" stroke="#1a1016" stroke-width="5"/>
-<path d="M142 190v15M158 190v15" stroke="#1a1016" stroke-width="4"/>
-</g>
-<g transform="rotate(-11 150 100)">
-<path d="M210 86c30-4 50-26 48-60 0-8-9-10-13-3-9 16-24 26-48 30z" fill="#fff1d6" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M90 86C60 82 40 60 42 26c0-8 9-10 13-3 9 16 24 26 48 30z" fill="#fff1d6" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M76 108c0-56 30-82 74-82s74 26 74 82z" fill="#12a594" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M150 26v20" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="150" cy="25" r="6" fill="#1a1016"/>
-<path d="M122 44l16 34 16-34" transform="translate(12 0)" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M228 100c-50-10-130-10-172 0-28 6-46 16-48 24 0 6 6 8 14 8 60-2 140-4 200-8 12-1 18-20 6-24z" fill="#0c6f64" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-</g>` }
+charmeur: { boite: '-2 0 304 304', dessin: `
+<path d="M112 92 C70 76 34 44 22 6 C62 8 108 32 136 72 Z M196 92 C232 72 262 42 276 8 C238 10 196 32 172 70 Z" fill="#e39a57" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104 74 C76 62 54 42 42 22 C70 28 96 44 114 66 Z M204 74 C226 60 246 42 256 24 C230 30 208 46 194 66 Z" fill="#ffd9c4"/>
+<path d="M92 112 A20 20 0 0 0 64 134 A18 18 0 0 0 48 162 A18 18 0 0 0 40 194 A19 19 0 0 0 46 228 A20 20 0 0 0 68 256 A20 20 0 0 0 98 276 A20 20 0 0 0 132 288 A20 20 0 0 0 168 288 A20 20 0 0 0 202 278 A20 20 0 0 0 232 258 A20 20 0 0 0 254 230 A20 20 0 0 0 262 196 A18 18 0 0 0 256 164 A18 18 0 0 0 242 136 A19 19 0 0 0 216 114Z" fill="#d9823f" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92 176 C70 186 58 200 58 216 C70 212 76 212 82 216 C74 226 74 238 80 248 C92 240 102 240 110 244 C112 256 122 266 134 270 C142 262 160 262 168 270 C182 266 192 256 194 244 C204 240 214 242 224 248 C230 238 230 226 222 216 C230 212 238 212 246 214 C246 200 236 186 216 176 Z" fill="#ffe2bd"/>
+<path d="M154 82 C204 82 226 116 220 158 C222 190 212 214 200 226 C188 250 172 260 152 260 C132 260 114 250 104 226 C90 212 84 190 86 158 C80 116 104 82 154 82 Z" fill="#fff6e8" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="194" cy="150" r="27" fill="#fff" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="185" cy="156" r="12" fill="#1a1016"/><circle cx="189" cy="151" r="4" fill="#fff"/>
+<path d="M164 150 A30 30 0 0 1 224 150 Z" fill="#e39a57" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M222 138 L236 128 M226 150 L240 146" stroke="#1a1016" stroke-width="6" stroke-linecap="round"/>
+<path d="M126 184 C126 172 180 172 180 184 C180 196 164 206 153 206 C142 206 126 196 126 184 Z" fill="#6d4a3c" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M153 206 V218" stroke="#1a1016" stroke-width="6" stroke-linecap="round"/>
+<path d="M112 216 C130 238 176 238 204 202" fill="none" stroke="#1a1016" stroke-width="8" stroke-linecap="round"/><path d="M196 196 C206 196 212 202 213 210" fill="none" stroke="#1a1016" stroke-width="6" stroke-linecap="round"/>
+<path d="M122 228 C104 238 86 242 62 240" fill="none" stroke="#1a1016" stroke-width="13" stroke-linecap="round"/><path d="M122 228 C104 238 86 242 62 240" fill="none" stroke="#ffd400" stroke-width="6" stroke-linecap="round"/>
+<path d="M222 116 Q221 100 226 84 Q232 70 246 62 Q233 64 222 58 Q220 43 226 30 Q215 39 200 40 Q190 30 188 16 Q177 26 170 40 Q148 36 128 44 Q103 49 86 68 Q68 82 62 104 Q63 126 52 144 Q59 138 68 138 Q71 156 64 172 Q71 161 84 156 Q92 172 90 190 Q94 174 106 164 Q116 172 120 184 Q119 167 128 152 Q136 154 142 160 Q149 145 150 128 Q166 121 176 106 Q191 108 206 104Z" fill="#e39a57" stroke="#1a1016" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92 92 C82 106 78 120 78 134 M126 72 C108 92 100 116 102 142 M160 64 C140 82 128 104 126 130 M184 62 C176 70 170 78 166 86 M206 76 C200 80 196 84 194 90" fill="none" stroke="#a85a22" stroke-width="6" stroke-linecap="round"/>` }
 };
-const NOIR = '#22102b';
+const NOIR = '#1d0b45';
 // Faux code QR : assez pour le reconnaître, pas un vrai code à scanner.
 const QR = (x, y, c) => { // 9 x 9 cases de c
   const p = ['111010111', '101001101', '111011111', '001110010', '110100101', '010111001', '111001110', '101110010', '111010101'];
   return `<g transform="translate(${x} ${y})" fill="${NOIR}">` + p.map((l, j) => [...l].map((v, i) => v === '1' ? `<rect x="${i * c}" y="${j * c}" width="${c + .3}" height="${c + .3}"/>` : '').join('')).join('') + '</g>';
 };
 const cell = (x, y, a, ecran, dedans = '') => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-17" y="-30" width="34" height="60" rx="7" fill="${NOIR}"/><rect x="-13" y="-25" width="26" height="50" rx="3" fill="${ecran}"/>${dedans}</g>`;
-const lignes = '<path d="M-8 -14h16M-8 -6h11" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="8" width="18" height="9" rx="3" fill="#ffc21a"/>';
+const lignes = '<path d="M-8 -14h16M-8 -6h11" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="8" width="18" height="9" rx="3" fill="#d6e83e"/>';
 const MODES = [
   // tout le monde sur son cell
-  cell(24, 56, -14, '#00706b', lignes) + cell(96, 56, 14, '#d32d24', lignes) + `<g transform="translate(60 46)"><rect x="-23" y="-40" width="46" height="80" rx="9" fill="${NOIR}"/><rect x="-18" y="-34" width="36" height="68" rx="4" fill="#fff"/></g>` + QR(46.500, 24, 3) + '<rect x="47" y="60" width="26" height="9" rx="3" fill="#ffc21a"/>',
+  cell(24, 56, -14, '#0fa193', lignes) + cell(96, 56, 14, '#ff6a55', lignes) + `<g transform="translate(60 46)"><rect x="-23" y="-40" width="46" height="80" rx="9" fill="${NOIR}"/><rect x="-18" y="-34" width="36" height="68" rx="4" fill="#fff"/></g>` + QR(46.500, 24, 3) + '<rect x="47" y="60" width="26" height="9" rx="3" fill="#d6e83e"/>',
   // écran télé
-  `<path d="M44 62l-8 12M76 62l8 12" stroke="${NOIR}" stroke-width="6" stroke-linecap="round"/><rect x="10" y="4" width="100" height="62" rx="8" fill="${NOIR}"/><rect x="16" y="10" width="88" height="50" rx="3" fill="#d32d24"/><rect x="22" y="16" width="38" height="38" rx="3" fill="#fff"/>` + QR(27.500, 21.500, 3) + '<path d="M68 24h28M68 34h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="67" y="43" width="28" height="10" rx="3" fill="#ffc21a"/>' + `<g transform="translate(24 76) scale(.5)">${cell(0, 0, -10, '#00706b', lignes)}</g><g transform="translate(96 76) scale(.5)">${cell(0, 0, 10, '#d9620b', lignes)}</g>`,
+  `<path d="M44 62l-8 12M76 62l8 12" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="10" y="4" width="100" height="62" rx="8" fill="${NOIR}"/><rect x="16" y="10" width="88" height="50" rx="3" fill="#ff6a55"/><rect x="22" y="16" width="38" height="38" rx="3" fill="#fff"/>` + QR(27.500, 21.500, 3) + '<path d="M68 24h28M68 34h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="67" y="43" width="28" height="10" rx="3" fill="#d6e83e"/>' + `<g transform="translate(24 76) scale(.5)">${cell(0, 0, -10, '#0fa193', lignes)}</g><g transform="translate(96 76) scale(.5)">${cell(0, 0, 10, '#7a4df0', lignes)}</g>`,
   // un seul téléphone
-  `<g transform="translate(60 50) scale(1.150)">${cell(0, 0, 0, '#d9620b', lignes)}</g><path d="M28 74C8 54 12 26 32 16M92 26c20 20 16 48-4 58" fill="none" stroke="${NOIR}" stroke-width="6" stroke-linecap="round"/><path d="M20 12l17 1-7 15zM100 88l-17-1 7-15z" fill="${NOIR}"/>`
+  `<g transform="translate(60 50) scale(1.150)">${cell(0, 0, 0, '#7a4df0', lignes)}</g><path d="M28 74C8 54 12 26 32 16M92 26c20 20 16 48-4 58" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M20 12l17 1-7 15zM100 88l-17-1 7-15z" fill="currentColor"/>`
 ];
-const couleurs = ['#d32d24', '#fff', '#00706b', '#ff8a33'];
+const couleurs = ['#ff5f4a', '#d3e53a', '#17c3b2', '#ff7ab8'];
 self.FolleriesDessins = {
   mascotte: (nom, titre) => { const m = MASCOTTES[nom]; return `<svg class="mascotte ${nom}" viewBox="${m.boite}" ${titre ? `role="img" aria-label="${titre}"` : 'aria-hidden="true"'}>${m.dessin}</svg>`; },
   mode: i => `<svg class="mode" viewBox="0 0 120 96" aria-hidden="true">${MODES[i]}</svg>`,

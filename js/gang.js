@@ -4,6 +4,7 @@
 const G = self.FolleriesGroupe, F = self.FolleriesFinition, app = document.getElementById('app'), langue = document.documentElement.lang;
 const hote = app.querySelector('header'), main = app.querySelector('main');
 const t = (k, v) => G.t(langue, k, v), el = (nom, cl, texte) => { const e = document.createElement(nom); if (cl) e.className = cl; if (texte != null) e.textContent = texte; return e; };
+const jeuDe = id => self.FOLLERIES_JEUX.find(j => j.ancien === id)?.id || id;   // un vieux lien de tutoriel
 let boite = null, attend = false;
 const suite = () => { const s = G.voir(); return s && 'htu'.includes(s.role) && !s.jeu ? s : null; };
 const membres = s => s.role === 'u' ? s.gang : [...(s.n ? [s.n] : []), ...s.pl.map(p => p.n)];
@@ -28,7 +29,7 @@ function montrer() {
   }
 }
 app.addEventListener('click', e => {
-  const a = e.target.closest('a.btn'), s = a && suite(), id = s && (a.closest('.affiche')?.id || a.closest('dialog') && location.hash.slice(6)); if (!id || a.classList.contains('vide')) return;
+  const a = e.target.closest('a.btn'), s = a && suite(), id = s && (a.closest('.affiche')?.id || a.closest('dialog') && jeuDe(location.hash.slice(6))); if (!id || a.classList.contains('vide')) return;
   // La liste des jeux arrive pas toujours avant le doigt : on l'attend, sinon la gang serait perdue.
   if (!G.liste()) { e.preventDefault(); if (attend) return; attend = true; a.setAttribute('aria-busy', 'true'); G.charger().then(l => { attend = false; a.removeAttribute('aria-busy'); montrer(); if (l) a.click(); else (a.closest('.affiche')?.querySelector('.nb') || a).after(el('p', 'mot-gang', t('pas_reseau'))); }); return; }
   const j = G.liste().find(x => x.id === id); if (!j) return G.effacer();   // un jeu qui suit pas encore : on y va sans la gang

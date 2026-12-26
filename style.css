@@ -1,6 +1,7 @@
 /* Folleries : quatre gros boutons de couleur, un par jeu, la mascotte qui dépasse. Les quatre tiennent dans un écran de cell. */
-:root{color-scheme:light;--sol:#ffc21a;--encre:#2b1037;--papier:#fff;--papier-encre:#2b1037;--trait:#2b1037;--fx-accent:var(--sol);--fx-sur-accent:var(--encre);--fx-carte:#fff;--fx-encre:#2b1037;--fx-titre:Shrikhand,Georgia,serif}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--sol:#2b1037;--encre:#ffc21a;--papier:#432052;--papier-encre:#fff;--trait:#ffc21a}}
+/* Couleurs « Soirée » : fond violet, une couleur vive par jeu (voir js/jeux.js), texte foncé dessus. */
+:root{color-scheme:light;--sol:#5a2bd8;--encre:#fff;--papier:#fff;--papier-encre:#1d0b45;--trait:#fff;--fx-accent:var(--sol);--fx-sur-accent:var(--encre);--fx-carte:#fff;--fx-encre:#1d0b45;--fx-titre:Shrikhand,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--sol:#190a3d;--papier:#2f1a63;--papier-encre:#fff}}
 .affiche,.part,dialog{--fond:var(--jour)}
 @media (prefers-color-scheme:dark){.affiche,.part,dialog{--fond:var(--nuit)}}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +32,7 @@ header .installe{margin-top:10px}
 .tete{position:absolute;inset:-26px auto 0 -14px;width:200px;display:flex;align-items:flex-end;justify-content:center;clip-path:inset(-20px -20px 0 14px round 0 0 0 26px)}
 .affiche:nth-child(even) .tete{inset:-26px -14px 0 auto;clip-path:inset(-20px 14px 0 -20px round 0 0 26px 0)}
 .tete .mascotte{flex:none;width:var(--m,184px);max-height:100%;margin-bottom:-12px}
-.orignal{--m:198px}.loup{--m:182px}.raton{--m:178px}
+.orignal{--m:198px}.loup{--m:182px}.charmeur{--m:176px}.raton{--m:178px}
 .corps{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;margin-left:177px;padding:7px 8px 8px 0}
 .affiche:nth-child(even) .corps{margin:0 164px 0 0;padding:7px 0 8px 20px}
 .affiche h2{font:400 32px/1.02 var(--police);font-size:calc(var(--corps)*clamp(27px,8.4vw,40px));white-space:nowrap}
@@ -57,13 +58,13 @@ header .installe{margin-top:10px}
 .part{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--fond);clip-path:circle(150vmax at var(--x) var(--y))}
 .part .mascotte{width:min(58vw,300px)}
 
-.aide-install{--jour:#2b1037;--sur:#fff;--nuit:#2b1037;--ombre:#12051a;--accent:#ffc21a;--sur-accent:#2b1037;--police:Shrikhand,Georgia,serif}
+.aide-install{--jour:#1d0b45;--sur:#fff;--nuit:#1d0b45;--ombre:#0d0424;--accent:#d6e83e;--sur-accent:#1d0b45;--police:Shrikhand,Georgia,serif}
 .aide{flex:1 1 0;min-height:0;overflow-y:auto;width:100%;max-width:520px;margin-inline:auto;padding:14px 20px 28px}
-.aide>.btn{margin-top:22px;--ombre:#b98700}
+.aide>.btn{margin-top:22px;--ombre:#8b9a12}
 .aide>p{margin:0 0 18px;font-size:18px;font-weight:700}
 .aide ol+p{margin:20px 0 0;font-size:16px;font-weight:500}
 .aide ol{counter-reset:pas;display:grid;gap:14px}
-.aide li{counter-increment:pas;position:relative;background:#fff;color:#2b1037;border-radius:18px;padding:16px 16px 18px 64px;font-weight:700;font-size:18px;line-height:1.35;min-height:66px}
+.aide li{counter-increment:pas;position:relative;background:#fff;color:#1d0b45;border-radius:18px;padding:16px 16px 18px 64px;font-weight:700;font-size:18px;line-height:1.35;min-height:66px}
 .aide li::before{content:counter(pas);position:absolute;left:14px;top:13px;width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:400 22px/1 var(--police)}
 
 
@@ -96,7 +97,7 @@ dialog::backdrop{background:rgb(20 8 28/.6)}
 .dit h3{font:400 30px/1.1 var(--police)}
 .dit p{margin-top:10px;font-size:18px}
 .dit+.modes{margin-top:18px}
-.ecrans .modes{background:#fff;color:#2b1037}.ecrans .modes li{padding:12px 0}.ecrans .modes li+li{border-color:#e6dfe9}
+.ecrans .modes{background:#fff;color:#1d0b45}.ecrans .modes li{padding:12px 0}.ecrans .modes li+li{border-color:#e6dfe9}
 .pied{display:flex;flex-wrap:wrap;gap:12px;width:100%;max-width:520px;margin-inline:auto;padding:10px 20px 20px}
 .pied .btn{flex:1 1 0;padding-inline:10px}.pied .btn:last-child{flex-grow:1.7}
 .points{flex:0 0 100%;display:flex;justify-content:center;gap:10px}
@@ -109,17 +110,17 @@ html:has(dialog[open]){overflow:hidden}
 .phrase{font-weight:900;font-size:20px;line-height:1.3;text-align:center}
 .trou{display:inline-block;width:3.4em;height:1em;border-bottom:5px solid var(--accent);vertical-align:baseline}
 .scene>.mascotte{position:absolute;left:-14px;bottom:0;width:150px}
-.telephone{position:relative;width:200px;margin-left:auto;margin-right:8px;transform:rotate(4deg);background:#fff;color:#2b1037;border:9px solid #2b1037;border-top-width:22px;border-bottom-width:16px;border-radius:26px;padding:18px 12px 16px}
+.telephone{position:relative;width:200px;margin-left:auto;margin-right:8px;transform:rotate(4deg);background:#fff;color:#1d0b45;border:9px solid #1d0b45;border-top-width:22px;border-bottom-width:16px;border-radius:26px;padding:18px 12px 16px}
 .telephone .phrase{font-size:18px}
-.champ{margin-top:16px;padding:9px 10px;border:3px solid #2b1037;border-radius:10px;font-weight:700;font-size:16px;line-height:1.25}
+.champ{margin-top:16px;padding:9px 10px;border:3px solid #1d0b45;border-radius:10px;font-weight:700;font-size:16px;line-height:1.25}
 .champ i{display:inline-block;width:3px;height:1.1em;margin-left:3px;background:var(--fond);vertical-align:-.2em}
 .faux-btn{margin-top:12px;padding:9px;border-radius:10px;background:var(--accent);color:var(--sur-accent);text-align:center;font-weight:900;font-size:16px}
 .chut{position:absolute;left:0;top:0;width:128px;background:var(--accent);color:var(--sur-accent);border-radius:16px;padding:10px 12px;font-weight:900;font-size:16px;line-height:1.2;text-align:center;transform:rotate(-5deg)}
-.telephone .champ i{background:#2b1037}
+.telephone .champ i{background:#1d0b45}
 .chut::after{content:"";position:absolute;left:54px;bottom:-13px;border:14px solid transparent;border-bottom:0;border-top-color:var(--accent)}
 
 .bulles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.bulles button{min-height:54px;padding:8px 10px;border:0;border-radius:14px;background:#fff;color:#2b1037;box-shadow:0 5px 0 var(--ombre);font:900 17px/1.2 Rubik,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.bulles button{min-height:54px;padding:8px 10px;border:0;border-radius:14px;background:#fff;color:#1d0b45;box-shadow:0 5px 0 var(--ombre);font:900 17px/1.2 Rubik,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .bulles button:last-child:nth-child(odd){grid-column:1/-1}
 .bulles button:disabled{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor;cursor:not-allowed}
 .bulles small{display:block;font-size:14px;font-weight:500}
@@ -131,7 +132,7 @@ html:has(dialog[open]){overflow:hidden}
 .marches ul li{font-weight:700}
 .marches b{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:900}
 .p0 b,b.p0{background:var(--accent);color:var(--sur-accent)}
-.p1 b,b.p1{background:#fff;color:#2b1037}
+.p1 b,b.p1{background:#fff;color:#1d0b45}
 .marches ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;margin-top:16px}
 .marches ol div{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:calc(162px + var(--h)*30px);padding:10px 4px;background:var(--ombre);color:var(--sur-ombre,#fff);border-radius:12px 12px 0 0}
 .marches strong{font:400 32px/1.1 var(--police)}

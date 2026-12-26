@@ -105,10 +105,10 @@ supercheries: {
     vraie: 'Démasqué! L’imposteur pensait au tennis. {pts} points pour toi.', autre: '{nom} connaissait le mot. {pts} points pour l’imposteur.'
   }
 },
-vacheries: {
-  nom: 'Vacheries',
+moqueries: {
+  nom: 'Moqueries',
   accroche: 'Ta réponse est ben normale. La question que les autres vont y coller, pas mal moins.',
-  mascotte: 'Une vache baveuse avec une casquette croche et une dent en or',
+  mascotte: 'Un alpaga caramel à face blanche, le toupet sur l’œil, un sourire en coin et un brin de foin',
   gagner: 'Invente la question la plus drôle',
   etapes: [
     { titre: 'Tords une réponse', texte: 'Chacun répond pour vrai à une question ordinaire. Toi, tu reçois juste la réponse d’un autre, pis tu inventes la question qui la rend folle.' },
@@ -120,7 +120,7 @@ vacheries: {
     phrase: 'Ginette a répondu « Avec du beurre ». La question : ____',
     choix: ['Comment t’as endormi le gardien?', 'Comment tu sors d’un jean trop serré?', 'Comment tu laves ton char?', 'Comment tu salues tes voisins?'],
     noms: ['Réjean', '', 'Manon', ''],
-    autre: 'C’était {nom}! {pts} points pour Ginette, pis le double pour {nom}.', maison: 'C’était la vache! Elle invente à la place de ceux qui gèlent, mais elle gagne aucun point.'
+    autre: 'C’était {nom}! {pts} points pour Ginette, pis le double pour {nom}.', maison: 'C’était Ti-Foin l’alpaga! Il invente à la place de ceux qui gèlent, mais gagne aucun point.'
   }
 }
 }
