@@ -21,7 +21,7 @@ const affiche = (j, i) => { const x = T.jeux[j.id]; return `
 <article class="affiche" id="${j.id}" style="${esc(teinte(j))};--corps:${j.corps};--i:${i}">
   <div class="tete">${Dessins.mascotte(j.mascotte, esc(x.mascotte))}</div>
   <div class="corps">
-    <h2>${esc(x.nom)}</h2>
+    <h2><span>${esc(x.nom)}</span></h2>
     <p class="but">${esc(x.gagner)}</p>
     <p class="accroche">${esc(x.accroche)}</p>
     <p class="nb">${t('joueurs', { min: j.joueurs[0], max: j.joueurs[1] })}</p>
@@ -32,7 +32,7 @@ const modes = () => `<ul class="modes">${T.modes.map((m, i) => `<li>${Dessins.mo
 
 app.innerHTML = `
 <div class="scene-jeux">
-<header>${Dessins.guirlande()}<h1>${[...T.titre].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('')}</h1><p>${t('accroche')}</p><a class="btn petit installer" href="#installer" hidden></a><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
+<header>${Dessins.guirlande()}<h1><b>${[...T.titre].map(c => `<i>${esc(c)}</i>`).join('')}</b></h1><p>${t('accroche')}</p><a class="btn petit installer" href="#installer" hidden></a><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
 <main class="affiches">${JEUX.map(affiche).join('')}</main>
 </div>
 <section class="facons">
@@ -41,6 +41,16 @@ app.innerHTML = `
 </section>
 <dialog id="tuto" aria-labelledby="tuto-nom"></dialog>`;
 self.FolleriesFinition?.installer(app);
+// Les noms se mesurent et rapetissent pour rentrer dans leur colonne, peu importe la police arrivée, la largeur ou le texte grossi par le cell.
+function ajuster() {
+  const scene = app.querySelector('.scene-jeux'); app.classList.remove('serre');
+  const l = [...app.querySelectorAll('h1,.affiche h2')]; l.forEach(h => h.style.removeProperty('--k'));
+  const k = l.map(h => { const s = getComputedStyle(h), place = h.clientWidth - parseFloat(s.paddingLeft || 0) - parseFloat(s.paddingRight || 0), large = h.firstElementChild.offsetWidth; const p = h.localName === 'h1' ? place * .95 : place; return large > p && p > 0 ? Math.floor(p / large * 1000) / 1000 : 1; });
+  l.forEach((h, i) => { if (k[i] < 1) h.style.setProperty('--k', k[i]); });
+  if (innerWidth < 900 && scene.offsetHeight > innerHeight) app.classList.add('serre');
+}
+ajuster(); self.addEventListener('resize', ajuster); self.addEventListener('pageshow', ajuster);
+document.fonts?.ready.then(ajuster); document.fonts?.addEventListener?.('loadingdone', ajuster);
 // Le jeu touché envahit l'écran pendant que sa page arrive. Rien n'attend l'animation; elle s'efface si on revient en arrière.
 let part = 0;
 const rester = () => { clearTimeout(part); document.querySelector('.part')?.remove(); };
@@ -100,9 +110,16 @@ function ouvrir(j) {
   }, { passive: true });
   boite.style.setProperty('--corps', j.corps);
   if (!boite.open) boite.showModal ? boite.showModal() : boite.setAttribute('open', '');
-  situer();
+  situer(); dessinPetit(); document.fonts?.ready.then(dessinPetit);
   boite.querySelector('.ecrans').scrollLeft = 0;
   boite.querySelector('[data-a=suivant]').focus({ preventScroll: true });
+}
+// Sur un petit écran ou avec du texte grossi, c'est le dessin qui rapetisse, pas l'explication.
+function dessinPetit() {
+  for (const d of boite.querySelectorAll('.ecrans .scene:not(.vote)')) {
+    d.style.zoom = ''; const s = d.parentNode, trop = s.scrollHeight - s.clientHeight, h = d.offsetHeight;
+    if (trop > 0 && h > 0) d.style.zoom = Math.max(.6, (h - trop) / h).toFixed(3);
+  }
 }
 // Un seul écran à la fois est actif pour le clavier et les lecteurs d'écran.
 function situer() {
@@ -157,7 +174,7 @@ boite.addEventListener('click', e => {
   else ({ fermer, suivant: () => aller(pas + 1), precedent: () => aller(pas - 1) })[b.dataset.a]?.();
 });
 boite.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); aller(pas + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); aller(pas - 1); } });
-self.addEventListener('resize', () => { if (jeu) { const e = boite.querySelector('.ecrans'); e.scrollLeft = pas * e.clientWidth; } });
+self.addEventListener('resize', () => { if (jeu) { dessinPetit(); const e = boite.querySelector('.ecrans'); e.scrollLeft = pas * e.clientWidth; } });
 self.addEventListener('hashchange', suivreAdresse);
 suivreAdresse();
 })();

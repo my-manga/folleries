@@ -17,33 +17,35 @@ dialog :focus-visible{outline-color:currentColor}
 .scene-jeux{max-width:560px;margin:auto}
 header{position:relative;text-align:center;padding:27px 16px 0}
 .guirlande{position:absolute;top:-18px;left:50%;width:100vw;margin-left:-50vw;height:60px;overflow:visible}
-h1{font:400 62px/1 Shrikhand,Georgia,serif;font-size:clamp(50px,15.5vw,76px);white-space:nowrap}
-h1 span{display:inline-block;transform:rotate(-4deg)}
-h1 span:nth-child(even){transform:translateY(.05em) rotate(4deg)}
+h1{font:400 62px/1 Shrikhand,Georgia,serif;font-size:calc(var(--k,1)*clamp(50px,15.5vw,76px));white-space:nowrap}
+h1 i{display:inline-block;font-style:normal;transform:rotate(-4deg)}
+h1 i:nth-child(even){transform:translateY(.05em) rotate(4deg)}
 header p,.dit p,.dit h3,.verdict,.phrase,.aussi p{text-wrap:balance}
 header p{font-weight:700;font-size:16px;line-height:1.3;margin-top:2px}
+/* texte grossi par le cell : on garde les quatre jeux à l'écran avant le reste */
+.serre header>p:not(.installe){display:none}.serre .affiches{gap:18px;padding-top:22px}
 .btn.installer{display:inline-flex;margin:10px auto 0;min-height:44px;background:var(--encre);color:var(--sol);--dessous:rgb(0 0 0/.28)}
 header .installe{margin-top:10px}
 
-/* un jeu, un gros bouton : toute la carte s'enfonce sous le doigt */
-.affiches{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(clamp(146px,(100svh - 230px)/4,196px),auto);gap:23px;padding:25px 14px 18px}
+/* un jeu, un gros bouton : toute la carte s'enfonce sous le doigt. Le texte a sa colonne à gauche, la mascotte la sienne à droite : ils se touchent jamais.
+   L'application Android grossit le texte selon le cell (jusqu'au double) : rien ici compte sur une hauteur ou une largeur de texte fixe,
+   et les noms rapetissent pour rentrer (--k, voir ajuster dans js/folleries.js). */
+.affiches{--tete:36%;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(clamp(140px,(100svh - 226px)/4,196px),auto);gap:21px;padding:24px 14px 16px}
 .affiche{position:relative;display:flex;border-radius:26px;background:var(--fond);color:var(--sur);box-shadow:0 8px 0 var(--ombre);transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent;isolation:isolate}
 .affiche:has(.btn:not(.vide):not([aria-disabled]):active){transform:translateY(6px);box-shadow:0 2px 0 var(--ombre)}
-.tete{position:absolute;inset:-26px auto 0 -14px;width:200px;display:flex;align-items:flex-end;justify-content:center;clip-path:inset(-20px -20px 0 14px round 0 0 0 26px)}
-.affiche:nth-child(even) .tete{inset:-26px -14px 0 auto;clip-path:inset(-20px 14px 0 -20px round 0 0 26px 0)}
-.tete .mascotte{flex:none;width:var(--m,184px);max-height:100%;margin-bottom:-12px}
-.orignal{--m:198px}.loup{--m:182px}.charmeur{--m:176px}.raton{--m:178px}
-.corps{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;margin-left:177px;padding:7px 8px 8px 0}
-.affiche:nth-child(even) .corps{margin:0 164px 0 0;padding:7px 0 8px 20px}
-.affiche h2{font:400 32px/1.02 var(--police);font-size:calc(var(--corps)*clamp(27px,8.4vw,40px));white-space:nowrap}
-.but,.accroche{font-weight:700;font-size:16px;line-height:1.2;margin-top:3px}.affiche .accroche{display:none}
-.nb,.mot-gang{font-size:14px;line-height:1.25;font-weight:500;margin-top:3px}
+.tete{position:absolute;inset:-24px 0 0 auto;width:var(--tete);display:flex;align-items:flex-end;justify-content:center;border-radius:0 0 26px 0;clip-path:inset(-20px 0 0 -20px round 0 0 26px 0)}
+.tete .mascotte{flex:none;width:var(--m,100%);max-height:100%;margin-bottom:-9px}
+.orignal{--m:108%}.loup{--m:102%}.raton{--m:94%}.charmeur{--m:100%}
+.corps{flex:1;display:flex;flex-direction:column;justify-content:center;margin-right:var(--tete);padding:8px 2px 10px 20px}
+.affiche h2{font:400 34px/1.04 var(--police);font-size:calc(var(--corps)*var(--k,1)*clamp(27px,8.7vw,42px));white-space:nowrap}
+.affiche h2 span,h1 b{display:inline-block;font-weight:inherit}
+.but,.accroche{font-weight:500;font-size:16px;line-height:1.22;margin-top:4px;text-wrap:balance}.affiche .accroche{display:none}
+.nb,.mot-gang{font-size:14px;line-height:1.25;font-weight:700;margin-top:4px}
 .nb:has(+.mot-gang){display:none}.mot-gang{font-weight:900}
-.gestes{display:flex;gap:9px;margin-top:8px}
-.gestes .btn{width:auto;min-height:40px;padding:4px 15px;font-size:16px;border-radius:21px;box-shadow:none}
-.gestes .btn:not(.vide){padding-inline:21px}
-.gestes .btn:not(.vide)::after{content:"";position:absolute;inset:0 0 0 -177px;border-radius:26px;z-index:1}
-.affiche:nth-child(even) .gestes .btn:not(.vide)::after{inset:0 -164px 0 0}
+.gestes{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.gestes .btn{flex:none;width:auto;min-height:40px;padding:5px 12px;font-weight:700;font-size:16px;white-space:nowrap;border-radius:24px;box-shadow:none}
+.gestes .btn:not(.vide){padding-inline:20px}
+.gestes .btn:not(.vide)::after{content:"";position:absolute;inset:0;z-index:1}
 .gestes .btn.vide{position:relative;z-index:2;box-shadow:inset 0 0 0 2px currentColor}
 .gestes .btn.vide::after{content:"";position:absolute;inset:-6px}
 .gestes .btn:active{transform:none}
@@ -142,21 +144,15 @@ html:has(dialog[open]){overflow:hidden}
 
 
 @media (max-height:640px){.dit h3{font-size:26px}.dit p{font-size:16px}.scene>.mascotte{width:120px}.dit{padding-top:12px}}
-@media (max-width:399px){.tete{width:176px}.tete .mascotte{width:calc(var(--m,184px)*.88)}.corps{margin-left:154px}.affiche:nth-child(even) .corps{margin-right:142px;padding-left:17px}.affiche h2{font-size:calc(var(--corps)*31px)}.gestes{gap:7px}.gestes .btn{padding-inline:11px;font-size:15px}.gestes .btn:not(.vide){padding-inline:16px}}
-@media (max-width:350px){.affiches{padding-inline:10px}.tete{width:150px}.tete .mascotte{width:calc(var(--m,184px)*.76)}.corps{margin-left:132px}.affiche:nth-child(even) .corps{margin-right:122px;padding-left:14px}.affiche h2{font-size:calc(var(--corps)*26px)}.gestes{gap:6px}.gestes .btn{padding-inline:11px;font-size:15px}.gestes .btn:not(.vide){padding-inline:15px}.but{font-size:15px}}
-@media (min-width:760px){
+@media (max-width:399px){.affiches{--tete:33%}.corps{padding-left:17px}.gestes{gap:6px}.gestes .btn{padding-inline:10px}.gestes .btn:not(.vide){padding-inline:15px}}
+@media (max-width:359px){.affiches{--tete:32%;padding-inline:10px}.corps{padding-left:15px}.gestes .btn{padding-inline:10px}.gestes .btn:not(.vide){padding-inline:15px}}
+@media (min-width:900px){
   .scene-jeux{max-width:1120px}
-  header{padding-top:58px}.guirlande{top:0}h1{font-size:104px}header p{font-size:20px}.guirlande{height:76px}
+  header{padding-top:58px}.guirlande{top:0}h1{font-size:calc(var(--k,1)*104px)}header p{font-size:20px}.guirlande{height:76px}
   .affiches{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(236px,auto);gap:44px 28px;padding:48px 28px 44px}
-  .tete,.affiche:nth-child(even) .tete{inset:-34px auto 0 -6px;width:41%;clip-path:inset(-20px -20px 0 6px round 0 0 0 26px)}
-  .affiche:nth-child(4n+2) .tete,.affiche:nth-child(4n+3) .tete{inset:-34px -6px 0 auto;clip-path:inset(-20px 6px 0 -20px round 0 0 26px 0)}
-  .tete .mascotte{width:calc(var(--m,184px)*1.32);max-width:108%}
-  .corps,.affiche:nth-child(even) .corps{margin:0 0 0 41%;padding:18px 20px 18px 6px}
-  .affiche:nth-child(4n+2) .corps,.affiche:nth-child(4n+3) .corps{margin:0 41% 0 0;padding:18px 6px 18px 26px}
-  .affiche .gestes .btn:not(.vide)::after,.affiche:nth-child(even) .gestes .btn:not(.vide)::after{inset:0 0 0 -72%}
-  .affiche:nth-child(4n+2) .gestes .btn:not(.vide)::after,.affiche:nth-child(4n+3) .gestes .btn:not(.vide)::after{inset:0 -72% 0 0}
-  .affiche h2{font-size:calc(var(--corps)*clamp(30px,4.3vw,46px))}.affiche .but{display:none}.affiche .accroche{display:block;font-size:18px;line-height:1.3;margin-top:8px}.nb{font-size:16px;margin-top:8px}
-  .gestes{margin-top:14px}.gestes .btn{min-height:46px;font-size:18px;border-radius:23px}.gestes .btn.vide{padding-inline:14px}
+  .affiches{--tete:38%}.tete{inset:-32px 0 0 auto}.corps{padding:18px 6px 20px 28px}
+  .affiche h2{font-size:calc(var(--corps)*var(--k,1)*clamp(30px,4.3vw,48px))}.affiche .but{display:none}.affiche .accroche{display:block;font-size:18px;line-height:1.3;margin-top:8px}.nb{font-size:16px;margin-top:8px}
+  .gestes{margin-top:14px}.gestes .btn{min-height:46px;font-size:18px;border-radius:23px}.gestes .btn.vide{padding-inline:16px}
   .aussi{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 }
 @media (hover:hover){.affiche:hover .tete .mascotte{animation:saute .5s cubic-bezier(.3,1.5,.5,1)}}

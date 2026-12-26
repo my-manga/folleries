@@ -56,7 +56,7 @@ menteries: {
   nom: 'Menteries',
   accroche: 'Invente une menterie crédible, pis trouve la vraie réponse avant de te faire avoir.',
   mascotte: 'Un orignal déguisé avec des lunettes et une fausse moustache',
-  gagner: 'Bluffe mieux que les autres',
+  gagner: 'Bluffe tes amis',
   etapes: [
     { titre: 'Écris ta menterie', texte: 'Une question bizarre mais vraie apparaît, avec un trou. Chacun écrit en cachette une fausse réponse, assez crédible pour piéger les autres.' },
     { titre: 'Trouve la vraie réponse', texte: 'La vraie réponse est mêlée à vos menteries, pis l’orignal en ajoute s’il en manque. Essaie : laquelle est vraie?' },
@@ -91,7 +91,7 @@ supercheries: {
   nom: 'Supercheries',
   accroche: 'Tout le monde connaît le mot secret, sauf un. Démasquez l’imposteur.',
   mascotte: 'Un loup au sourire croche, déguisé en mouton',
-  gagner: 'Démasque l’imposteur',
+  gagner: 'Trouve l’imposteur',
   etapes: [
     { titre: 'Donne ton indice', texte: 'Tout le monde reçoit le même mot secret, sauf l’imposteur. Chacun son tour, on écrit un indice, assez flou pour pas lui donner le mot.' },
     { titre: 'Trouve l’imposteur', texte: 'Un des indices sonne faux. On jase, on s’accuse, pis on vote. Essaie : lequel est louche?' },
@@ -109,7 +109,7 @@ moqueries: {
   nom: 'Moqueries',
   accroche: 'Ta réponse est ben normale. La question que les autres vont y coller, pas mal moins.',
   mascotte: 'Un alpaga caramel à face blanche, le toupet sur l’œil, un sourire en coin et un brin de foin',
-  gagner: 'Invente la question la plus drôle',
+  gagner: 'Tords les réponses',
   etapes: [
     { titre: 'Tords une réponse', texte: 'Chacun répond pour vrai à une question ordinaire. Toi, tu reçois juste la réponse d’un autre, pis tu inventes la question qui la rend folle.' },
     { titre: 'Vote pour la plus drôle', texte: 'Les questions s’affichent sans dire qui les a inventées. Pas le droit de voter pour la tienne. Essaie, laquelle te fait rire?' },

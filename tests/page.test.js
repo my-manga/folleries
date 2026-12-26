@@ -76,6 +76,9 @@ async function essayer() {
   p.w.location.hash = 'tuto-niaiseries'; await pause();
   assert.equal(p.$('#tuto-nom').textContent, 'Niaiseries');
   assert.deepEqual(p.erreurs, []);
+  // texte grossi par le cell (vue web d'Android) : un nom trop large rapetisse, un nom qui rentre bouge pas
+  { const H = p.w.HTMLElement.prototype; Object.defineProperty(p.w.Element.prototype, 'clientWidth', { configurable: true, get: () => 200 }); Object.defineProperty(H, 'offsetWidth', { configurable: true, get() { return this.textContent === 'Menteries' ? 300 : 150; } });
+    p.w.dispatchEvent(new p.w.Event('resize')); assert.equal(p.$('#menteries h2').style.getPropertyValue('--k'), '0.666'); assert.equal(p.$('#niaiseries h2').style.getPropertyValue('--k'), ''); }
   // arrivée directe sur un tutoriel, adresse inconnue
   assert(page('#tuto-niaiseries').$('dialog').open);
   assert(!page('#tuto-autre').$('dialog').open);
