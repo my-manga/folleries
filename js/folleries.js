@@ -13,37 +13,46 @@ const mettre = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const t = (k, v) => esc(mettre(T[k], v));
 const nb = n => n.toLocaleString(langue);
 const app = document.getElementById('app');
-const teinte = j => `--fond:${j.fond};--nuit:${j.nuit};--ombre:${j.ombre};--accent:${j.accent};--sur-accent:${j.surAccent};--police:${j.police}`;
+const teinte = j => `--jour:${j.fond};--nuit:${j.nuit};--sur:${j.sur};--ombre:${j.ombre};--accent:${j.accent};--sur-accent:${j.surAccent};--police:${j.police}`;
 const trou = (phrase, dedans = '') => esc(phrase).replace('____', `<span class="trou">${esc(dedans)}</span>`);
 
-// ---------- accueil ----------
+// ---------- accueil : un gros bouton par jeu, les quatre dans le même écran ----------
 const affiche = (j, i) => { const x = T.jeux[j.id]; return `
-<article class="affiche" id="${j.id}" style="${esc(teinte(j))}${i ? `;--avant:${JEUX[i - 1].fond};--avant-nuit:${JEUX[i - 1].nuit}` : ''}">
+<article class="affiche" id="${j.id}" style="${esc(teinte(j))};--corps:${j.corps};--i:${i}">
   <div class="tete">${Dessins.mascotte(j.mascotte, esc(x.mascotte))}</div>
   <div class="corps">
     <h2>${esc(x.nom)}</h2>
+    <p class="but">${esc(x.gagner)}</p>
     <p class="accroche">${esc(x.accroche)}</p>
-    <dl>
-      <div><dt>${t('f_joueurs')}</dt><dd>${t('joueurs', { min: j.joueurs[0], max: j.joueurs[1] })}</dd></div>
-      <div><dt>${t('f_gagner')}</dt><dd>${esc(x.gagner)}</dd></div>
-      <div><dt>${t('f_enfants')}</dt><dd>${esc(x.enfants)}</dd></div>
-    </dl>
-    <a class="btn" href="${esc(j.url)}">${t('jouer', { jeu: x.nom })}</a>
-    <a class="btn vide" href="#tuto-${j.id}">${t('tuto')}</a>
+    <p class="nb">${t('joueurs', { min: j.joueurs[0], max: j.joueurs[1] })}</p>
+    <div class="gestes"><a class="btn" href="${esc(j.url)}" aria-label="${t('jouer', { jeu: x.nom })}">${t('jouer_court')}</a><a class="btn vide" href="#tuto-${j.id}" aria-label="${t('tuto', { jeu: x.nom })}">${t('tuto_court')}</a></div>
   </div>
 </article>`; };
 const modes = () => `<ul class="modes">${T.modes.map((m, i) => `<li>${Dessins.mode(i)}<div><h3>${esc(m.titre)}</h3><p>${esc(m.texte)}</p></div></li>`).join('')}</ul>`;
 
 app.innerHTML = `
+<div class="scene-jeux">
 <header>${Dessins.guirlande()}<h1>${[...T.titre].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('')}</h1><p>${t('accroche')}</p><a class="btn petit installer" href="#installer" hidden></a><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
-<main>
-  <div class="affiches">${JEUX.map(affiche).join('')}</div>
-  <section class="facons">
-    <h2>${t('facons')}</h2><p>${t('facons_texte')}</p>${modes()}
-    <div class="invite"><h2>${t('invite')}</h2><p>${t('invite_texte')}</p></div>
-  </section>
-</main>
+<main class="affiches">${JEUX.map(affiche).join('')}</main>
+</div>
+<section class="facons">
+  <h2>${t('facons')}</h2><p>${t('facons_texte')}</p>${modes()}
+  <div class="aussi">${['invite', 'suivre', 'enfants'].map(k => `<div><h3>${t(k)}</h3><p>${t(k + '_texte')}</p></div>`).join('')}</div>
+</section>
 <dialog id="tuto" aria-labelledby="tuto-nom"></dialog>`;
+self.FolleriesFinition?.installer(app);
+// Le jeu touché envahit l'écran pendant que sa page arrive. Rien n'attend l'animation; elle s'efface si on revient en arrière.
+let part = 0;
+const rester = () => { clearTimeout(part); document.querySelector('.part')?.remove(); };
+const partir = a => {
+  const carte = a.closest('.affiche,#tuto'); if (!carte) return;
+  rester(); const v = document.createElement('div'), r = a.getBoundingClientRect(); v.className = 'part'; v.setAttribute('aria-hidden', 'true');
+  v.style.cssText = carte.style.cssText + `;--x:${r.left + r.width / 2}px;--y:${r.top + r.height / 2}px`; v.innerHTML = Dessins.mascotte((JEUX.find(j => j.id === carte.id) || jeu).mascotte);
+  (carte.id === 'tuto' ? carte : app).append(v); part = setTimeout(rester, 7000);
+};
+document.addEventListener('click', e => { const a = e.target.closest?.('a.btn:not(.vide)'); if (a && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey) partir(a); });
+self.FolleriesPartir = partir;   // gang.js s'en sert quand la gang suit
+self.addEventListener('pageshow', rester); self.addEventListener('pagehide', e => { if (e.persisted) rester(); });
 app.querySelector('h1').setAttribute('aria-label', T.titre);
 
 // ---------- tutoriel ----------
@@ -89,6 +98,7 @@ function ouvrir(j) {
     const n = Math.round(e.target.scrollLeft / (e.target.clientWidth || 1));
     if (n !== pas) { pas = n; situer(); }
   }, { passive: true });
+  boite.style.setProperty('--corps', j.corps);
   if (!boite.open) boite.showModal ? boite.showModal() : boite.setAttribute('open', '');
   situer();
   boite.querySelector('.ecrans').scrollLeft = 0;

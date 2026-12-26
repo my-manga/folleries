@@ -13,7 +13,7 @@ function page(hash = '', ua) {
   P.showModal = function () { this.setAttribute('open', ''); };
   P.close = function () { this.removeAttribute('open'); this.dispatchEvent(new w.Event('close')); };
   if (ua) Object.defineProperty(w.navigator, 'userAgent', { value: ua });
-  for (const s of scripts) w.eval(lire(s));
+  for (const s of scripts) w.eval(lire(s.split('?')[0]));
   return { w, doc: w.document, $: s => w.document.querySelector(s), $$: s => [...w.document.querySelectorAll(s)], erreurs };
 }
 const pause = () => new Promise(r => setTimeout(r, 30));
@@ -129,7 +129,7 @@ async function essayer() {
   for (const f of base) assert(f === './' || fs.existsSync(path.join(racine, f.split('?')[0])), 'sw.js : ' + f);
   for (const s of scripts) assert(base.includes(s), 'sw.js : ' + s);
   assert(!base.some(f => f.endsWith('.apk')) && lire('sw.js').includes("endsWith('.apk')"));
-  assert(base.includes(lire('index.html').match(/href="(style\.css[^"]*)"/)[1]));
+  assert(base.includes(lire('index.html').match(/href="(style\.css[^"]*)"/)[1]) && base.includes(lire('index.html').match(/href="(finition\.css[^"]*)"/)[1]));
   assert.deepEqual(p.erreurs, []);
   console.log('Tout passe.');
 }

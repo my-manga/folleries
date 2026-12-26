@@ -2,9 +2,9 @@
    et ajouter sa ligne <script> dans index.html. {x} : valeur insérée par la page. */
 (self.FOLLERIES_TEXTES = self.FOLLERIES_TEXTES || {})['fr-CA'] = {
 titre: 'Folleries',
-accroche: 'Des jeux de party en québécois, à jouer sur vos cells.',
-jouer: 'Jouer à {jeu}',
-tuto: 'Voir le tutoriel',
+accroche: 'Des jeux de party en québécois',
+jouer: 'Jouer à {jeu}', jouer_court: 'Jouer',
+tuto: 'Voir le tutoriel de {jeu}', tuto_court: 'Tutoriel',
 installer: { android: 'Télécharger l’application Android', iphone: 'Mettre Folleries sur mon iPhone', ordi: 'Mettre Folleries sur mon cell' },
 inst_titre: 'Folleries sur ton cell', inst_maintenant: 'Installer sur cet ordi', inst_encore: 'Télécharger encore',
 inst_fait: 'C’est installé! Cherche l’orignal avec tes applications.',
@@ -31,15 +31,18 @@ inst_etapes: {
   ]
 },
 inst_note: { android: 'Ça prend Android 8 ou plus récent. T’es pas obligé de l’installer pour jouer : tous les jeux s’ouvrent aussi à partir de cette page.', iphone: '', ordi: '' },
-f_joueurs: 'Joueurs', joueurs: '{min} à {max}',
-f_enfants: 'Avec des enfants', f_gagner: 'Pour gagner',
+joueurs: '{min} à {max} joueurs',
 facons: 'Trois façons de jouer',
-facons_texte: 'C’est pareil pour tous les jeux, et personne a de compte à créer. Une fois la gang réunie, l’hôte peut toucher « Changer de jeu » : les cells suivent tout seuls, sans refaire les invitations.',
+facons_texte: 'C’est pareil pour tous les jeux, et personne a de compte à créer.',
 modes: [
   { titre: 'Tout le monde sur son cell', texte: 'Un joueur crée la partie. Les autres scannent son code QR, ou touchent « Rejoindre avec un code ».' },
   { titre: 'Avec un écran télé', texte: 'La partie s’affiche en grand sur la télé ou l’ordi, avec le code QR. Chacun répond sur son cell.' },
   { titre: 'Un seul téléphone', texte: 'Vous vous passez le cell. Aucun code à entrer.' }
 ],
+suivre: 'Changer de jeu',
+suivre_texte: 'Une fois la gang réunie, l’hôte touche « Changer de jeu » : les cells suivent tout seuls, sans refaire les invitations.',
+enfants: 'Avec des enfants',
+enfants_texte: 'Chaque jeu a sa catégorie « P’tits tannants », pour les 8 à 12 ans.',
 invite: 'On t’a invité?',
 invite_texte: 'Scanne le code QR de ton hôte : il ouvre le bon jeu tout seul. Si t’as juste un code, ouvre le même jeu que ton hôte pis touche « Rejoindre avec un code ».',
 // tutoriel
@@ -53,7 +56,7 @@ menteries: {
   nom: 'Menteries',
   accroche: 'Invente une menterie crédible, pis trouve la vraie réponse avant de te faire avoir.',
   mascotte: 'Un orignal déguisé avec des lunettes et une fausse moustache',
-  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Bluffe mieux que les autres',
+  gagner: 'Bluffe mieux que les autres',
   etapes: [
     { titre: 'Écris ta menterie', texte: 'Une question bizarre mais vraie apparaît, avec un trou. Chacun écrit en cachette une fausse réponse, assez crédible pour piéger les autres.' },
     { titre: 'Trouve la vraie réponse', texte: 'La vraie réponse est mêlée à vos menteries, pis l’orignal en ajoute s’il en manque. Essaie : laquelle est vraie?' },
@@ -71,7 +74,7 @@ niaiseries: {
   nom: 'Niaiseries',
   accroche: 'Complète une phrase absurde. La réponse la plus drôle ramasse les votes.',
   mascotte: 'Un raton laveur avec un cône orange sur la tête',
-  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Fais rire la gang',
+  gagner: 'Fais rire la gang',
   etapes: [
     { titre: 'Écris ta niaiserie', texte: 'Tout le monde voit la même phrase absurde, avec un trou. Complète-la en cachette, le plus drôlement possible.' },
     { titre: 'Vote pour la plus drôle', texte: 'Les réponses s’affichent sans dire qui les a écrites. Pas le droit de voter pour la tienne. Essaie, laquelle te fait rire?' },
@@ -88,7 +91,7 @@ supercheries: {
   nom: 'Supercheries',
   accroche: 'Tout le monde connaît le mot secret, sauf un. Démasquez l’imposteur.',
   mascotte: 'Un loup au sourire croche, déguisé en mouton',
-  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Démasque l’imposteur',
+  gagner: 'Démasque l’imposteur',
   etapes: [
     { titre: 'Donne ton indice', texte: 'Tout le monde reçoit le même mot secret, sauf l’imposteur. Chacun son tour, on écrit un indice, assez flou pour pas lui donner le mot.' },
     { titre: 'Trouve l’imposteur', texte: 'Un des indices sonne faux. On jase, on s’accuse, pis on vote. Essaie : lequel est louche?' },
@@ -106,7 +109,7 @@ vacheries: {
   nom: 'Vacheries',
   accroche: 'Ta réponse est ben normale. La question que les autres vont y coller, pas mal moins.',
   mascotte: 'Une vache baveuse avec une casquette croche et une dent en or',
-  enfants: 'P’tits tannants, 8 à 12 ans', gagner: 'Invente la question la plus drôle',
+  gagner: 'Invente la question la plus drôle',
   etapes: [
     { titre: 'Tords une réponse', texte: 'Chacun répond pour vrai à une question ordinaire. Toi, tu reçois juste la réponse d’un autre, pis tu inventes la question qui la rend folle.' },
     { titre: 'Vote pour la plus drôle', texte: 'Les questions s’affichent sans dire qui les a inventées. Pas le droit de voter pour la tienne. Essaie, laquelle te fait rire?' },
