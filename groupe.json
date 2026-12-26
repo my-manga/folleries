@@ -1,6 +1,6 @@
 [
-  { "id": "menteries", "nom": "Menteries", "min": 2, "max": 8 },
-  { "id": "niaiseries", "nom": "Niaiseries", "min": 2, "max": 10 },
-  { "id": "supercheries", "nom": "Supercheries", "min": 4, "max": 10 },
-  { "id": "moqueries", "nom": "Moqueries", "min": 3, "max": 10 }
+  { "id": "menteries", "nom": "Menteries", "min": 2, "max": 8, "codes": ["TUQUE", "BINES", "CANOT", "CRETON", "GUENIL", "TOQUE", "CHAR", "DEPANN", "BOTTE", "MITAIN", "FRETTE", "ORIGNA", "HUARD", "ERABLE", "TOURTI", "RAQUET"] },
+  { "id": "niaiseries", "nom": "Niaiseries", "min": 2, "max": 10, "codes": ["PANTOUFE", "SLOCHE", "GUEDILLE", "TARTINE", "BEBELLE", "MOUFETTE", "CORNET", "PATENTE", "BALOUNE", "PITOUNE", "CHAUDRON", "MOPETTE", "CASTOR", "GALOCHE", "BINETTE", "TROMPETTE"] },
+  { "id": "supercheries", "nom": "Supercheries", "min": 4, "max": 10, "codes": ["LOUPE", "INDICE", "MOUTON", "ALIBI", "CACHETTE", "RUMEUR", "MYSTERE", "COMPLOT", "CHAPEAU", "ENQUETE", "SECRET", "PISTE", "MALICE", "RUSE", "CAGOULE", "TROMPERIE"] },
+  { "id": "moqueries", "nom": "Moqueries", "min": 3, "max": 10, "codes": ["GRIMACE", "RICANEUX", "BAVEUX", "TAQUIN", "PATATE", "FRITE", "CASSEAU", "PLUME", "CLOWN", "POUTINE", "PICOSSE", "COQUIN", "FARCE", "BEBETTE", "GAZOU", "PIRATE"] }
 ]

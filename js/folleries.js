@@ -32,12 +32,12 @@ const modes = () => `<ul class="modes">${T.modes.map((m, i) => `<li>${Dessins.mo
 
 app.innerHTML = `
 <div class="scene-jeux">
-<header>${Dessins.guirlande()}<h1><b>${[...T.titre].map(c => `<i>${esc(c)}</i>`).join('')}</b></h1><p>${t('accroche')}</p><a class="btn petit installer" href="#installer" hidden></a><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
+<header>${Dessins.guirlande()}<h1><b>${[...T.titre].map(c => `<i>${esc(c)}</i>`).join('')}</b></h1><p>${t('accroche')}</p><div class="haut"><a class="btn petit avec-code" href="#code">${t('code_bouton')}</a><a class="btn petit installer" href="#installer" hidden></a></div><p class="installe" role="status" hidden>${t('inst_fait')}</p></header>
 <main class="affiches">${JEUX.map(affiche).join('')}</main>
 </div>
 <section class="facons">
   <h2>${t('facons')}</h2><p>${t('facons_texte')}</p>${modes()}
-  <div class="aussi">${['invite', 'suivre', 'enfants'].map(k => `<div><h3>${t(k)}</h3><p>${t(k + '_texte')}</p></div>`).join('')}</div>
+  <div class="aussi">${['invite', 'suivre', 'sansnet', 'enfants'].map(k => `<div><h3>${t(k)}</h3><p>${t(k + '_texte')}</p></div>`).join('')}</div>
 </section>
 <dialog id="tuto" aria-labelledby="tuto-nom"></dialog>`;
 self.FolleriesFinition?.installer(app);

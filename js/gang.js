@@ -18,6 +18,7 @@ function montrer() {
   const noms = el('div', 'noms', membres(s).join(', ')); if (F) noms.innerHTML = F.puces(membres(s).map(n => ({ n })));
   boite = el('section', 'gang'); boite.append(el('h2', '', t('gang_titre')), noms, el('p', '', t(s.role === 'u' ? 'gang_un' : 'gang_texte')));
   if (s.c) boite.append(el('p', 'code', t('gang_code', { code: s.c })));
+  const tete = G.meneurs(s.so); if (tete) boite.append(el('p', 'tete-soir', t('soir_tete', { noms: tete.noms.join(', '), n: tete.v, nb: tete.v })));
   const b = el('button', 'btn vide petit', t('laisser')); b.type = 'button'; b.addEventListener('click', () => { G.effacer(); montrer(); }); boite.append(b);
   main.before(boite);
   for (const { id, a } of boutons()) {

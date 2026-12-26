@@ -9,7 +9,11 @@ const mode = m => !!self.matchMedia && matchMedia(`(display-mode:${m})`).matches
 // FolleriesApp : le nom que l'application Android ajoute à son navigateur.
 const dansApplication = /FolleriesApp\//.test(ua) || navigator.standalone === true || mode('standalone') || mode('fullscreen');
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Chaque jeu garde sa propre copie. On les prépare d'ici, une fois la page tranquille : ouvrir Folleries une fois suffit pour partir au chalet.
+  if (!navigator.connection?.saveData) setTimeout(() => { for (const j of self.FOLLERIES_JEUX) if (j.url.startsWith(location.origin + '/')) navigator.serviceWorker.register(j.url + 'sw.js', { scope: j.url }).catch(() => {}); }, 4000);
+});
 
 const bouton = document.querySelector('.installer'), dit = document.querySelector('.installe');
 if (dansApplication) return;

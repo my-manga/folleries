@@ -23,8 +23,9 @@ h1 i:nth-child(even){transform:translateY(.05em) rotate(4deg)}
 header p,.dit p,.dit h3,.verdict,.phrase,.aussi p{text-wrap:balance}
 header p{font-weight:700;font-size:16px;line-height:1.3;margin-top:2px}
 /* texte grossi par le cell : on garde les quatre jeux à l'écran avant le reste */
-.serre header>p:not(.installe){display:none}.serre .affiches{gap:18px;padding-top:22px}
-.btn.installer{display:inline-flex;margin:10px auto 0;min-height:44px;background:var(--encre);color:var(--sol);--dessous:rgb(0 0 0/.28)}
+.serre header>p:not(.installe){display:none}.serre .affiches{gap:17px;padding:18px 14px 14px}.serre header{padding-top:20px}.serre h1{font-size:calc(var(--k,1)*clamp(42px,13vw,64px))}.serre .haut{margin-top:4px}.serre .corps{padding-block:4px 6px}.serre .gestes{margin-top:6px}.serre .haut .btn{min-height:38px;padding-block:3px}
+.haut{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:9px}.scene-jeux:has(.gang) .avec-code{display:none}
+.haut .btn{min-height:42px;background:var(--encre);color:var(--sol);box-shadow:none;border-radius:22px;white-space:nowrap}.haut .avec-code{background:#d6e83e;color:#1d0b45}.haut .btn:active{transform:scale(.97)}
 header .installe{margin-top:10px}
 
 /* un jeu, un gros bouton : toute la carte s'enfonce sous le doigt. Le texte a sa colonne à gauche, la mascotte la sienne à droite : ils se touchent jamais.
@@ -60,7 +61,7 @@ header .installe{margin-top:10px}
 .part{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--fond);clip-path:circle(150vmax at var(--x) var(--y))}
 .part .mascotte{width:min(58vw,300px)}
 
-.aide-install{--jour:#1d0b45;--sur:#fff;--nuit:#1d0b45;--ombre:#0d0424;--accent:#d6e83e;--sur-accent:#1d0b45;--police:Shrikhand,Georgia,serif}
+.aide-install,.boite-code{--jour:#1d0b45;--sur:#fff;--nuit:#1d0b45;--ombre:#0d0424;--accent:#d6e83e;--sur-accent:#1d0b45;--police:Shrikhand,Georgia,serif}
 .aide{flex:1 1 0;min-height:0;overflow-y:auto;width:100%;max-width:520px;margin-inline:auto;padding:14px 20px 28px}
 .aide>.btn{margin-top:22px;--ombre:#8b9a12}
 .aide>p{margin:0 0 18px;font-size:18px;font-weight:700}
@@ -69,6 +70,13 @@ header .installe{margin-top:10px}
 .aide li{counter-increment:pas;position:relative;background:#fff;color:#1d0b45;border-radius:18px;padding:16px 16px 18px 64px;font-weight:700;font-size:18px;line-height:1.35;min-height:66px}
 .aide li::before{content:counter(pas);position:absolute;left:14px;top:13px;width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:400 22px/1 var(--police)}
 
+
+/* un code suffit */
+.boite-code form{display:grid;gap:12px;align-content:start}.boite-code label{font-size:20px;font-weight:700;line-height:1.3}
+.boite-code input{width:100%;min-height:64px;padding:8px 16px;border:0;border-radius:18px;background:#fff;color:#1d0b45;font:900 28px/1.2 Rubik,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.boite-code ::placeholder{color:#8f86ae;opacity:1}.boite-code .aide .btn,.boite-code form>.btn{margin-top:0;--ombre:#8b9a12}
+.boite-code .code-err{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:24px;margin:0;color:#ffd9d2;font-size:17px;font-weight:700;text-align:center}
+.tete-soir{font-weight:700}
 
 /* sous les jeux */
 .facons{padding:22px 18px 44px;max-width:900px;margin:auto}
@@ -153,7 +161,7 @@ html:has(dialog[open]){overflow:hidden}
   .affiches{--tete:38%}.tete{inset:-32px 0 0 auto}.corps{padding:18px 6px 20px 28px}
   .affiche h2{font-size:calc(var(--corps)*var(--k,1)*clamp(30px,4.3vw,48px))}.affiche .but{display:none}.affiche .accroche{display:block;font-size:18px;line-height:1.3;margin-top:8px}.nb{font-size:16px;margin-top:8px}
   .gestes{margin-top:14px}.gestes .btn{min-height:46px;font-size:18px;border-radius:23px}.gestes .btn.vide{padding-inline:16px}
-  .aussi{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .aussi{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 }
 @media (hover:hover){.affiche:hover .tete .mascotte{animation:saute .5s cubic-bezier(.3,1.5,.5,1)}}
 

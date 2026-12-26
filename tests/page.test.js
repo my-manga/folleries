@@ -128,6 +128,23 @@ async function essayer() {
   // dans l'application Android : rien à télécharger, tout le reste marche
   p = page('', ANDROID + ' FolleriesApp/1');
   assert(p.$('.installer').hidden && !p.$('.aide-install') && !p.$('[href$=".apk"]') && p.$$('.affiche').length === jeux.length);
+  // un code suffit : le mot dit le jeu
+  const listeJeux = JSON.parse(lire('groupe.json')), mots = listeJeux.flatMap(j => j.codes);
+  assert.equal(new Set(mots).size, mots.length, 'un mot de code sert à un seul jeu'); assert.deepEqual(listeJeux.map(j => j.id), jeux.map(j => j.id));
+  const avecCode = async (h, ecrit) => {
+    const q = page(h), parti = []; q.w.FolleriesGroupe.charger = async () => listeJeux.map(x => x); q.w.FolleriesGroupe.liste = () => listeJeux; q.w.FOLLERIES_ALLER = u => parti.push(u);
+    // la page est déjà bâtie : on refait la boîte avec la liste et une sortie qu'on voit
+    q.$('.boite-code').remove(); q.w.eval(lire('js/code.js')); if (!ecrit) { await pause(); return { q, parti }; }
+    q.$('.avec-code') && (q.w.location.hash = 'code'); await pause(); assert(q.$('.boite-code').open);
+    q.$('#le-code').value = ecrit; q.$('.boite-code form').dispatchEvent(new q.w.Event('submit', { cancelable: true, bubbles: true })); await pause();
+    return { q, parti };
+  };
+  for (const [e, u] of [['pantoufe 14', 'niaiseries/?c=PANTOUFE14'], ['Mystère-22', 'supercheries/?c=MYSTERE22'], ['poutine11', 'moqueries/?c=POUTINE11'], ['TOURTI46', 'menteries/?c=TOURTI46']])
+    assert.deepEqual((await avecCode('', e)).parti, ['https://exemple.test/' + u]);
+  { const { q, parti } = await avecCode('', 'PANTOUFLE14'); assert.deepEqual(parti, []); assert(/existe pas/.test(q.$('.code-err').textContent)); q.$('.code-err button').click(); await pause(); assert.deepEqual(parti, ['https://exemple.test/niaiseries/?c=PANTOUFE14']); }
+  for (const [e, m] of [['', /Écris le code/], ['MOUTON', /deux chiffres/], ['XYZABC12', /existe pas/]]) { const { q, parti } = await avecCode('', e || ' '); assert.deepEqual(parti, []); assert(m.test(q.$('.code-err').textContent), e); }
+  assert.deepEqual((await avecCode('?c=galoche96')).parti, ['https://exemple.test/niaiseries/?c=GALOCHE96']);
+
   // copie hors ligne : chaque fichier de la liste existe, et chaque script de la page y est
   const base = eval(lire('sw.js').match(/const BASE = (\[.*\]);/)[1]);
   for (const f of base) assert(f === './' || fs.existsSync(path.join(racine, f.split('?')[0])), 'sw.js : ' + f);

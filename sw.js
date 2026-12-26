@@ -1,7 +1,7 @@
 /* Folleries : garde une copie de la page d'accueil pour l'ouvrir sans Internet.
    Réseau d'abord : en ligne, on prend toujours la dernière version publiée. Les jeux ne passent pas par ici. */
-const V = 'folleries-6';
-const BASE = ['./', 'finition.css?v=9', 'style.css?v=9', 'langues/fr-CA.js?v=9', 'langues/finition.fr-CA.js?v=9', 'js/finition.js?v=9', 'js/dessins.js?v=9', 'js/jeux.js?v=9', 'js/folleries.js?v=9', 'js/installation.js?v=9', 'langues/groupe.fr-CA.js?v=9', 'js/groupe.js?v=9', 'js/gang.js?v=9', 'groupe.json', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
+const V = 'folleries-7';
+const BASE = ['./', 'finition.css?v=10', 'style.css?v=10', 'langues/fr-CA.js?v=10', 'langues/finition.fr-CA.js?v=10', 'js/finition.js?v=10', 'js/dessins.js?v=10', 'js/jeux.js?v=10', 'js/folleries.js?v=10', 'js/installation.js?v=10', 'langues/groupe.fr-CA.js?v=10', 'js/groupe.js?v=10', 'js/gang.js?v=10', 'js/code.js?v=10', 'groupe.json', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}));

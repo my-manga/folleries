@@ -44,3 +44,5 @@ Les règles du tutoriel ont été relevées dans le code des jeux le 24 décembr
 - `groupe.json` : les jeux où une gang peut passer sans refaire les invitations (`id` du dossier, `nom`, `min` et `max` de joueurs). Chaque jeu lit cette liste. Un jeu y entre seulement quand il est en ligne et qu'il connaît le protocole de `js/groupe.js`.
 - `js/groupe.js` et `langues/groupe.fr-CA.js` : copies communes à tous les jeux, à garder identiques.
 - `js/gang.js` : quand l'hôte passe par ici entre deux jeux, la page montre sa gang et « Jouer à… » continue avec elle.
+- « J'ai un code » (`js/code.js`) : le mot du code dit le jeu. La liste `codes` de chaque jeu dans `groupe.json` doit être pareille à celle du jeu, et un mot sert à un seul jeu (un essai le vérifie). `folleries/?c=PANTOUFE14` y va tout seul.
+- Quatre secondes après l'ouverture, la page prépare la copie hors ligne des quatre jeux (`js/installation.js`), sauf en mode économie de données.
