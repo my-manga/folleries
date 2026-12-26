@@ -70,9 +70,9 @@ const couleurs = ['#ff5f4a', '#d3e53a', '#17c3b2', '#ff7ab8'];
 self.FolleriesDessins = {
   mascotte: (nom, titre) => { const m = MASCOTTES[nom]; return `<svg class="mascotte ${nom}" viewBox="${m.boite}" ${titre ? `role="img" aria-label="${titre}"` : 'aria-hidden="true"'}>${m.dessin}</svg>`; },
   mode: i => `<svg class="mode" viewBox="0 0 120 96" aria-hidden="true">${MODES[i]}</svg>`,
-  // guirlande de fanions : la corde pend, chaque fanion suit sa pente
-  guirlande: () => { const n = 28, L = 1400, y = x => 6 + 34 * (1 - ((x / (L / 2)) - 1) ** 2);
-    return `<svg class="guirlande" viewBox="0 0 1400 76" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6Q700 74 1400 6" fill="none" stroke="currentColor" stroke-width="4"/>` +
+  // guirlande de fanions : la corde pend, chaque fanion suit sa pente; sur un écran très large, plus de fanions, pas des plus gros
+  guirlande: () => { const n = Math.max(28, Math.ceil((self.innerWidth || 0) / 50)), L = n * 50, y = x => 6 + 34 * (1 - ((x / (L / 2)) - 1) ** 2);
+    return `<svg class="guirlande" viewBox="0 0 ${L} 76" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6Q${L / 2} 74 ${L} 6" fill="none" stroke="currentColor" stroke-width="4"/>` +
       Array.from({ length: n }, (_, i) => { const a = i * 50 + 7, b = a + 36; return `<path d="M${a} ${y(a).toFixed(1)}L${b} ${y(b).toFixed(1)}L${(a + b) / 2} ${(y((a + b) / 2) + 34).toFixed(1)}z" fill="${couleurs[i % 4]}"/>`; }).join('') + '</svg>'; }
 };
 })();
